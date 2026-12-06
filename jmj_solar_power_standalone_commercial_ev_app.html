@@ -1,0 +1,2583 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JMJ Solar Power — Commercial EV Charging Network</title>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    /* High-Tech Multi-Layered Midnight-Sapphire & Solar Gradient Backdrop */
+    .jmj-outer-dark {
+      background: radial-gradient(ellipse at top left, #0E2954 0%, #050B1E 48%, #020612 100%);
+      color: #f1f5f9;
+    }
+
+    .jmj-outer-light {
+      background: radial-gradient(ellipse at top left, #E0F2FE 0%, #F1F5F9 50%, #FEF3C7 100%);
+      color: #0f172a;
+    }
+
+    .jmj-chassis-dark {
+      background: linear-gradient(165deg, #07122B 0%, #061A38 38%, #05263B 72%, #040D21 100%);
+      border-color: rgba(56, 189, 248, 0.28);
+      box-shadow: 0 32px 100px -12px rgba(14, 165, 233, 0.38), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    }
+
+    .jmj-chassis-light {
+      background: linear-gradient(165deg, #FFFFFF 0%, #F0F9FF 45%, #ECFDF5 80%, #FFFBEB 100%);
+      border-color: rgba(203, 213, 225, 0.9);
+      box-shadow: 0 30px 80px -15px rgba(15, 23, 42, 0.22);
+    }
+
+    /* Frosted Glassmorphism Cards */
+    .glass-card-dark {
+      background: rgba(15, 23, 42, 0.48);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow: 0 8px 32px rgba(2, 6, 23, 0.45), inset 0 1px 0 0 rgba(255, 255, 255, 0.12);
+    }
+
+    .glass-card-light {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07), inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    }
+
+    .sub-card-dark {
+      background: rgba(2, 6, 23, 0.45);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+    }
+
+    .sub-card-light {
+      background: rgba(255, 255, 255, 0.68);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(226, 232, 240, 0.85);
+    }
+
+    /* Micro-Grid Overlay */
+    .cyber-grid {
+      background-image: linear-gradient(to right, #38bdf8 1px, transparent 1px),
+        linear-gradient(to bottom, #38bdf8 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 4px;
+      height: 4px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(56, 189, 248, 0.25);
+      border-radius: 9999px;
+    }
+
+    /* Custom Range Slider */
+    input[type='range'] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: rgba(148, 163, 184, 0.25);
+      height: 6px;
+      border-radius: 999px;
+    }
+    input[type='range']::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #fbbf24, #38bdf8);
+      cursor: pointer;
+      border: 2px solid #06122b;
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.6);
+    }
+
+    @keyframes scanLine {
+      0%, 100% { top: 18%; }
+      50% { top: 82%; }
+    }
+    .animate-scan {
+      animation: scanLine 2.4s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="jmj-outer-dark min-h-screen w-full flex flex-col items-center justify-center p-0 sm:p-4 md:p-6 transition-colors duration-300" id="body-root">
+
+  <!-- Ambient Background Mesh & Glowing Orbs -->
+  <div class="pointer-events-none fixed inset-0 overflow-hidden z-0">
+    <div class="absolute inset-0 cyber-grid opacity-[0.06]"></div>
+    <div class="absolute -top-36 -left-24 w-[440px] h-[440px] rounded-full bg-amber-400/15 blur-[130px]"></div>
+    <div class="absolute top-1/4 -right-28 w-[460px] h-[460px] rounded-full bg-cyan-500/20 blur-[135px]"></div>
+    <div class="absolute -bottom-36 left-1/4 w-[440px] h-[440px] rounded-full bg-blue-600/20 blur-[130px]"></div>
+  </div>
+
+  <!-- Desktop Top Utility Bar -->
+  <div class="relative z-10 hidden sm:flex items-center justify-between w-full max-w-[444px] mb-3 px-1">
+    <div class="flex items-center gap-2.5">
+      <div class="w-8 h-8 rounded-xl bg-white p-0.5 shadow-[0_0_20px_rgba(245,158,11,0.35)] border border-amber-300/70 flex items-center justify-center overflow-hidden" id="desktop-logo-slot"></div>
+      <div>
+        <span class="text-xs font-black tracking-wider uppercase bg-gradient-to-r from-amber-300 via-white to-cyan-300 bg-clip-text text-transparent">
+          JMJ Solar Power
+        </span>
+        <span class="text-[11px] ml-2 font-medium text-slate-400">Smart Energy Solutions</span>
+      </div>
+    </div>
+
+    <button
+      id="desktop-theme-btn"
+      onclick="toggleTheme()"
+      class="flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition glass-card-dark"
+    >
+      <i data-lucide="sun" class="w-3.5 h-3.5 text-amber-400" id="desktop-theme-icon"></i>
+      <span id="desktop-theme-label">Glass Light</span>
+    </button>
+  </div>
+
+  <!-- ======================================================================
+       MOBILE APPLICATION SHELL
+       ====================================================================== -->
+  <div
+    id="phone-chassis"
+    class="relative z-10 w-full sm:w-[440px] h-[100dvh] sm:h-[876px] sm:rounded-[44px] sm:border-[2px] flex flex-col overflow-hidden transition-all duration-300 jmj-chassis-dark"
+  >
+    <!-- Internal Dashboard Ambient Orbs & Grid -->
+    <div class="pointer-events-none absolute inset-0 overflow-hidden">
+      <div class="absolute inset-0 cyber-grid opacity-[0.045]"></div>
+      <div class="absolute -top-20 -right-16 w-72 h-72 rounded-full bg-amber-400/20 blur-[90px]"></div>
+      <div class="absolute top-1/3 -left-20 w-72 h-72 rounded-full bg-cyan-400/20 blur-[95px]"></div>
+      <div class="absolute bottom-10 right-0 w-72 h-72 rounded-full bg-emerald-400/15 blur-[95px]"></div>
+    </div>
+
+    <!-- ====================================================================
+         PERMANENT 15-MINUTE PREVIEW EXPIRATION LOCKOUT SCREEN
+         ==================================================================== -->
+    <div
+      id="lockout-overlay"
+      class="hidden absolute inset-0 z-[100] bg-[#04091A]/95 backdrop-blur-2xl flex-col items-center justify-center p-6 text-center text-white select-none"
+    >
+      <div class="relative mb-5">
+        <div id="lockout-logo-slot" class="w-24 h-24 rounded-3xl bg-white p-1.5 shadow-[0_0_50px_rgba(245,158,11,0.45)] border border-amber-300/70 flex items-center justify-center overflow-hidden"></div>
+        <div class="absolute -bottom-2 -right-2 w-9 h-9 rounded-xl bg-rose-950 border border-rose-500/60 flex items-center justify-center shadow-lg">
+          <i data-lucide="lock" class="w-4 h-4 text-rose-400"></i>
+        </div>
+      </div>
+
+      <span class="px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-widest bg-rose-500/20 text-rose-300 border border-rose-500/40 mb-3">
+        Preview Session Expired • 00:00
+      </span>
+
+      <h2 class="text-xl font-black tracking-tight text-white">
+        JMJ Solar System Locked
+      </h2>
+
+      <p class="text-xs text-slate-300 leading-relaxed mt-2.5 max-w-xs">
+        Your <strong>15-minute official evaluation window</strong> has ended. All charging controls,
+        wallet transactions, and telemetry terminals have been permanently locked.
+      </p>
+
+      <div class="w-full mt-5 p-4 rounded-2xl bg-slate-900/75 backdrop-blur-xl border border-white/10 text-left space-y-2 text-[11px]">
+        <div class="flex justify-between">
+          <span class="text-slate-400">System Edition</span>
+          <span class="font-bold text-amber-300">JMJ Solar Smart Energy Solutions</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Security State</span>
+          <span class="font-mono font-bold text-rose-400">LOCKED_PERMANENT</span>
+        </div>
+        <div class="flex justify-between">
+          <span class="text-slate-400">Payment Gateways</span>
+          <span class="font-semibold text-slate-200">GCash • Maya • GoTyme • InstaPay</span>
+        </div>
+      </div>
+
+      <div class="mt-6 w-full p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-cyan-500/15 to-emerald-500/15 border border-amber-400/30">
+        <p class="text-[11px] font-bold text-amber-300">
+          To unlock full commercial production deployment:
+        </p>
+        <p class="text-[11px] text-slate-300 mt-1">
+          Contact <strong>JMJ Solar Smart Energy Solutions</strong> for your dedicated OCPP Production Key.
+        </p>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         TOP BRAND HEADER & LIVE 15-MINUTE PREVIEW COUNTDOWN BAR
+         ==================================================================== -->
+    <header
+      id="app-header"
+      class="relative z-20 shrink-0 px-4 pt-3 pb-3 border-b backdrop-blur-2xl bg-slate-950/55 border-white/10 shadow-[0_4px_24px_rgba(2,6,23,0.4)]"
+    >
+      <!-- Top Status + Live 15:00 Preview Timer Pill -->
+      <div class="flex items-center justify-between text-[11px] font-semibold mb-2.5">
+        <div class="flex items-center gap-1.5">
+          <span class="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_#22d3ee] animate-pulse"></span>
+          <span class="font-mono text-[10px] tracking-wider opacity-85">OCPP 2.0.1 • PH GRID</span>
+        </div>
+
+        <!-- 15-Minute Countdown Timer Badge -->
+        <div
+          id="countdown-badge"
+          class="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-black border backdrop-blur-md bg-amber-400/15 text-amber-300 border-amber-400/40 shadow-[0_0_15px_rgba(251,191,36,0.15)]"
+        >
+          <i data-lucide="clock" class="w-3 h-3"></i>
+          <span id="countdown-text">PREVIEW: 15:00</span>
+        </div>
+
+        <span class="font-mono text-[10px] px-1.5 py-0.5 rounded bg-white/5 border border-white/10">
+          PHP ₱
+        </span>
+      </div>
+
+      <!-- Official JMJ Solar Logo & Brand Identity Row -->
+      <div class="flex items-center justify-between gap-2.5">
+        <div class="flex items-center gap-3 min-w-0">
+          <div
+            id="header-logo-slot"
+            class="w-12 h-12 shrink-0 rounded-2xl bg-white p-0.5 shadow-[0_0_24px_rgba(245,158,11,0.35)] border border-amber-300/70 flex items-center justify-center overflow-hidden"
+          ></div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <h1 class="text-[15px] font-black tracking-tight bg-gradient-to-r from-amber-300 via-white to-cyan-300 bg-clip-text text-transparent truncate">
+                JMJ SOLAR
+              </h1>
+              <span class="px-1.5 py-0.5 text-[9px] font-black uppercase rounded-md bg-amber-400/20 text-amber-300 border border-amber-400/40">
+                Official
+              </span>
+            </div>
+            <p class="text-[9.5px] font-bold tracking-widest uppercase text-amber-300/90 truncate">
+              Smart • Energy • Solutions
+            </p>
+            <button
+              onclick="switchTab('fleet')"
+              id="header-vehicle-btn"
+              class="flex items-center gap-1 text-[11px] mt-0.5 truncate text-cyan-300 font-bold hover:opacity-80 transition"
+            >
+              <i data-lucide="plus" class="w-3 h-3"></i>
+              <span>Register Commercial EV</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            onclick="openModal('qr')"
+            class="p-2.5 rounded-xl transition active:scale-95 hover:border-cyan-400/50 sub-card-dark"
+            title="Scan Stall QR Code"
+          >
+            <i data-lucide="qr-code" class="w-4 h-4 text-cyan-400"></i>
+          </button>
+          <button
+            onclick="toggleTheme()"
+            class="sm:hidden p-2.5 rounded-xl transition active:scale-95 sub-card-dark"
+            title="Toggle Theme"
+          >
+            <i data-lucide="sun" class="w-4 h-4 text-amber-400" id="mobile-theme-icon"></i>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Non-blocking Floating Notification Toast -->
+    <div id="toast-container" class="hidden absolute top-24 left-4 right-4 z-50">
+      <div id="toast-box" class="p-3 rounded-2xl border backdrop-blur-xl shadow-2xl flex items-start justify-between gap-2 bg-slate-900/95 border-emerald-500/50 text-white">
+        <div class="flex items-start gap-2.5">
+          <i data-lucide="check-circle-2" id="toast-icon" class="w-4 h-4 mt-0.5 shrink-0 text-emerald-400"></i>
+          <div>
+            <p id="toast-title" class="text-xs font-bold"></p>
+            <p id="toast-subtitle" class="text-[11px] opacity-85 mt-0.5"></p>
+          </div>
+        </div>
+        <button onclick="hideToast()" class="opacity-60 hover:opacity-100">
+          <i data-lucide="x" class="w-3.5 h-3.5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         MAIN SCROLLABLE CONTENT VIEWPORT
+         ==================================================================== -->
+    <main id="main-viewport" class="relative z-10 flex-1 overflow-y-auto px-4 py-3.5 space-y-3.5 scroll-smooth"></main>
+
+    <!-- ====================================================================
+         BOTTOM NAVIGATION DOCK (FROSTED GLASS)
+         ==================================================================== -->
+    <nav
+      id="bottom-nav"
+      class="relative z-20 shrink-0 px-2 py-2 border-t backdrop-blur-2xl bg-slate-950/65 border-white/10 shadow-[0_-4px_24px_rgba(2,6,23,0.45)]"
+    >
+      <div class="grid grid-cols-5 gap-1" id="nav-grid"></div>
+    </nav>
+
+    <!-- ====================================================================
+         DYNAMIC MODAL LAYER
+         ==================================================================== -->
+    <div id="modal-backdrop" class="hidden absolute inset-0 z-50 bg-black/80 backdrop-blur-md flex items-end sm:items-center justify-center p-3">
+      <div id="modal-content" class="w-full rounded-3xl p-5 shadow-2xl max-h-[90%] overflow-y-auto glass-card-dark"></div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       STANDALONE APPLICATION JAVASCRIPT ENGINE
+       ====================================================================== -->
+  <script>
+    // ========================================================================
+    // 1. OFFICIAL JMJ SOLAR SMART ENERGY SOLUTIONS SVG EMBLEM
+    // ========================================================================
+    const JMJ_LOGO_SVG = `
+      <svg viewBox="0 0 120 120" fill="none" class="w-full h-full select-none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Outer Navy Ring -->
+        <path d="M16 58C16 33.7 35.7 14 60 14C84.3 14 104 33.7 104 58" stroke="#06163A" stroke-width="5.5" stroke-linecap="round"/>
+        <path d="M22 82C29.5 96.5 43.8 106 60 106C76.2 106 90.5 96.5 98 82" stroke="#06163A" stroke-width="12" stroke-linecap="round"/>
+        <!-- Golden Sun Rays -->
+        <path d="M26 57L19 52L28 49L23 41L33 41L32 31L41 35L44 25L51 32L57 23L61 32" fill="#FBBF24"/>
+        <!-- Navy Pitched Solar Roof House -->
+        <path d="M31 59L51 41L92 59" stroke="#06163A" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        <polygon points="53,42 74,46 89,59 68,59" fill="#06163A"/>
+        <line x1="61" y1="43" x2="76" y2="59" stroke="#FFFFFF" stroke-width="1.5"/>
+        <line x1="68" y1="45" x2="83" y2="59" stroke="#FFFFFF" stroke-width="1.5"/>
+        <line x1="59" y1="51" x2="82" y2="51" stroke="#FFFFFF" stroke-width="1.5"/>
+        <!-- Window -->
+        <rect x="46" y="51" width="3.5" height="3.5" fill="#06163A"/>
+        <rect x="51" y="51" width="3.5" height="3.5" fill="#06163A"/>
+        <rect x="46" y="56" width="3.5" height="3.5" fill="#06163A"/>
+        <rect x="51" y="56" width="3.5" height="3.5" fill="#06163A"/>
+        <!-- JMJ SOLAR Typography -->
+        <rect x="6" y="61" width="108" height="17" fill="#FFFFFF"/>
+        <text x="60" y="74" text-anchor="middle" fill="#06163A" font-family="Arial Black, Inter, sans-serif" font-weight="900" font-size="14.5" letter-spacing="0.8">JMJ SOLAR</text>
+        <!-- Bottom Gold Tagline -->
+        <text x="60" y="102" text-anchor="middle" fill="#FBBF24" font-family="Arial, Inter, sans-serif" font-weight="800" font-size="5.4" letter-spacing="0.9">SMART • ENERGY • SOLUTIONS</text>
+      </svg>
+    `;
+
+    // ========================================================================
+    // 2. PHILIPPINE COMMERCIAL SOLAR STATIONS & PAYMENT GATEWAYS
+    // ========================================================================
+    const PH_SOLAR_STATIONS = [
+      {
+        id: 'JMJ-ILG-01',
+        ocppId: 'OCPP-JMJ-ILIGAN01',
+        name: 'JMJ Solar Flagship Hub — Iligan City',
+        address: 'Tibanga Highway, Iligan City, Lanao del Norte',
+        maxKw: 240,
+        solarSharePct: 94,
+        tariffPerKwh: 19.50,
+        idleFeePerMin: 5.00,
+        connectors: ['CCS2', 'GB/T', 'Type 2'],
+        totalBays: 6,
+        availableBays: 6,
+        coords: { x: 54, y: 68 },
+        bays: [
+          { id: 'BAY-S1', power: 240, connector: 'CCS2', status: 'Available' },
+          { id: 'BAY-S2', power: 240, connector: 'CCS2', status: 'Available' },
+          { id: 'BAY-S3', power: 180, connector: 'GB/T', status: 'Available' },
+          { id: 'BAY-S4', power: 22, connector: 'Type 2', status: 'Available' },
+        ],
+      },
+      {
+        id: 'JMJ-CDO-02',
+        ocppId: 'OCPP-JMJ-CDO02',
+        name: 'JMJ Solar Logistics Depot — Cagayan de Oro',
+        address: 'CM Recto Ave, Lapasan, Cagayan de Oro City',
+        maxKw: 300,
+        solarSharePct: 91,
+        tariffPerKwh: 20.25,
+        idleFeePerMin: 6.00,
+        connectors: ['CCS2', 'GB/T'],
+        totalBays: 8,
+        availableBays: 8,
+        coords: { x: 64, y: 62 },
+        bays: [
+          { id: 'BAY-C1', power: 300, connector: 'CCS2', status: 'Available' },
+          { id: 'BAY-C2', power: 300, connector: 'GB/T', status: 'Available' },
+          { id: 'BAY-C3', power: 180, connector: 'CCS2', status: 'Available' },
+        ],
+      },
+      {
+        id: 'JMJ-DVO-03',
+        ocppId: 'OCPP-JMJ-DAVAO03',
+        name: 'JMJ Solar Port Superhub — Davao City',
+        address: 'JP Laurel Ave, Lanang, Davao City',
+        maxKw: 240,
+        solarSharePct: 89,
+        tariffPerKwh: 20.80,
+        idleFeePerMin: 6.50,
+        connectors: ['CCS2', 'GB/T', 'CHAdeMO'],
+        totalBays: 6,
+        availableBays: 6,
+        coords: { x: 74, y: 78 },
+        bays: [
+          { id: 'BAY-D1', power: 240, connector: 'CCS2', status: 'Available' },
+          { id: 'BAY-D2', power: 180, connector: 'GB/T', status: 'Available' },
+          { id: 'BAY-D3', power: 120, connector: 'CHAdeMO', status: 'Available' },
+        ],
+      },
+      {
+        id: 'JMJ-CEB-04',
+        ocppId: 'OCPP-JMJ-CEBU04',
+        name: 'JMJ Solar Plaza — Cebu IT Park',
+        address: 'Salinas Drive, Lahug, Cebu City',
+        maxKw: 180,
+        solarSharePct: 86,
+        tariffPerKwh: 21.50,
+        idleFeePerMin: 7.00,
+        connectors: ['CCS2', 'Type 2'],
+        totalBays: 4,
+        availableBays: 4,
+        coords: { x: 52, y: 48 },
+        bays: [
+          { id: 'BAY-B1', power: 180, connector: 'CCS2', status: 'Available' },
+          { id: 'BAY-B2', power: 22, connector: 'Type 2', status: 'Available' },
+        ],
+      },
+      {
+        id: 'JMJ-BGC-05',
+        ocppId: 'OCPP-JMJ-BGC05',
+        name: 'JMJ Solar Microgrid Tower — BGC Taguig',
+        address: '32nd Street, Bonifacio Global City, Metro Manila',
+        maxKw: 300,
+        solarSharePct: 82,
+        tariffPerKwh: 22.90,
+        idleFeePerMin: 8.50,
+        connectors: ['CCS2', 'GB/T', 'Type 2'],
+        totalBays: 6,
+        availableBays: 6,
+        coords: { x: 34, y: 26 },
+        bays: [
+          { id: 'BAY-M1', power: 300, connector: 'CCS2', status: 'Available' },
+          { id: 'BAY-M2', power: 240, connector: 'GB/T', status: 'Available' },
+          { id: 'BAY-M3', power: 22, connector: 'Type 2', status: 'Available' },
+        ],
+      },
+    ];
+
+    const PH_PAYMENT_METHODS = [
+      {
+        id: 'gcash',
+        name: 'GCash',
+        subtitle: 'Instant e-Wallet • QRPh & Express Send',
+        badge: '0% Fee',
+        accent: 'from-sky-500 to-blue-600',
+        tagColor: 'bg-sky-500/20 text-sky-300',
+        accountPlaceholder: '09XX-XXX-XXXX (GCash Mobile Number)',
+      },
+      {
+        id: 'maya',
+        name: 'Maya',
+        subtitle: 'Maya Wallet & Corporate QRPh',
+        badge: 'Instant',
+        accent: 'from-emerald-500 to-teal-600',
+        tagColor: 'bg-emerald-500/20 text-emerald-300',
+        accountPlaceholder: '09XX-XXX-XXXX or @MayaUsername',
+      },
+      {
+        id: 'gotyme',
+        name: 'GoTyme Bank',
+        subtitle: 'GoTyme Commercial Visa / QRPh',
+        badge: '1.5% Rebate',
+        accent: 'from-cyan-400 to-sky-600',
+        tagColor: 'bg-cyan-500/20 text-cyan-300',
+        accountPlaceholder: 'GoTyme Account / 12-Digit Number',
+      },
+      {
+        id: 'instapay',
+        name: 'InstaPay / PESONet',
+        subtitle: 'BDO • BPI • Metrobank • UnionBank',
+        badge: 'Real-Time',
+        accent: 'from-amber-400 to-orange-500',
+        tagColor: 'bg-amber-500/20 text-amber-300',
+        accountPlaceholder: 'Bank Reference / Account Name',
+      },
+    ];
+
+    // ========================================================================
+    // 3. STRICT 15-MINUTE PERSISTENT COUNTDOWN & PERMANENT LOCKOUT ENGINE
+    // ========================================================================
+    const PREVIEW_DURATION_MS = 15 * 60 * 1000;
+    const STORAGE_KEY_EXPIRY = 'jmj_solar_preview_expiry_ts';
+    const STORAGE_KEY_LOCKED = 'jmj_solar_app_locked';
+
+    let isPreviewLocked = false;
+    let secondsRemaining = 15 * 60;
+
+    function initPreviewSecurity() {
+      try {
+        if (localStorage.getItem(STORAGE_KEY_LOCKED) === 'true') {
+          isPreviewLocked = true;
+          secondsRemaining = 0;
+          activatePermanentLockout();
+          return;
+        }
+        let expiry = localStorage.getItem(STORAGE_KEY_EXPIRY);
+        if (!expiry) {
+          expiry = String(Date.now() + PREVIEW_DURATION_MS);
+          localStorage.setItem(STORAGE_KEY_EXPIRY, expiry);
+        }
+        const diff = Math.max(0, Math.floor((Number(expiry) - Date.now()) / 1000));
+        secondsRemaining = diff;
+        if (diff <= 0) {
+          localStorage.setItem(STORAGE_KEY_LOCKED, 'true');
+          isPreviewLocked = true;
+          activatePermanentLockout();
+          return;
+        }
+      } catch (e) {
+        secondsRemaining = 15 * 60;
+      }
+
+      updateCountdownUI();
+      const timerInterval = setInterval(() => {
+        if (isPreviewLocked) {
+          clearInterval(timerInterval);
+          return;
+        }
+        try {
+          const expiry = Number(localStorage.getItem(STORAGE_KEY_EXPIRY));
+          secondsRemaining = Math.max(0, Math.floor((expiry - Date.now()) / 1000));
+        } catch (e) {
+          secondsRemaining = Math.max(0, secondsRemaining - 1);
+        }
+        updateCountdownUI();
+
+        if (secondsRemaining <= 0) {
+          try {
+            localStorage.setItem(STORAGE_KEY_LOCKED, 'true');
+          } catch (e) {}
+          isPreviewLocked = true;
+          if (state.chargingStatus === 'charging') {
+            state.chargingStatus = 'idle';
+            clearInterval(chargingLoopInterval);
+          }
+          activatePermanentLockout();
+          clearInterval(timerInterval);
+        }
+      }, 1000);
+    }
+
+    function updateCountdownUI() {
+      const mins = Math.floor(secondsRemaining / 60);
+      const secs = secondsRemaining % 60;
+      const formatted = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+      const textEl = document.getElementById('countdown-text');
+      const badgeEl = document.getElementById('countdown-badge');
+      if (textEl) textEl.textContent = `PREVIEW: ${formatted}`;
+      if (badgeEl && secondsRemaining <= 180) {
+        badgeEl.className =
+          'flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-mono text-[11px] font-black border backdrop-blur-md bg-rose-500/20 text-rose-300 border-rose-500/50 animate-pulse';
+      }
+    }
+
+    function activatePermanentLockout() {
+      const overlay = document.getElementById('lockout-overlay');
+      if (overlay) {
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+      }
+      closeModal();
+      lucide.createIcons();
+    }
+
+    // ========================================================================
+    // 4. OFFICIAL ZERO-STATE PRODUCTION APPLICATION STATE (NO DEMO DATA)
+    // ========================================================================
+    const state = {
+      darkMode: true,
+      activeTab: 'dashboard', // dashboard | stations | wallet | fleet | analytics
+      vehicles: [], // Starts completely empty
+      selectedVehicleId: null,
+      connectedStationId: 'JMJ-ILG-01',
+      connectedBayId: 'BAY-S1',
+      walletBalance: 0.0, // Starts at ₱0.00 PHP
+      autoReloadEnabled: false,
+      autoReloadThreshold: 500,
+      autoReloadAmount: 2000,
+      transactions: [], // Empty BIR VAT receipt ledger
+      chargingStatus: 'idle', // idle | charging | paused | completed
+      chargeGoalType: 'soc', // soc | kwh | budget
+      targetSocLimit: 85,
+      targetKwhLimit: 40,
+      targetBudgetLimit: 500,
+      sessionStartSoc: 0,
+      sessionKwhDelivered: 0,
+      sessionElapsedSec: 0,
+      voltage: 0,
+      amperage: 0,
+      powerKw: 0,
+      batteryTempC: 0,
+      curveHistory: [], // Empty telemetry curve
+      selectedGatewayId: 'gcash',
+      topUpAmount: '1000',
+      payerAccountInput: '',
+      reservedBayInfo: null,
+      plugAndCharge: true,
+      solarPriorityMode: true,
+      offPeakScheduleEnabled: false,
+      offPeakWindow: '22:00 - 05:00',
+      stationSearch: '',
+      connectorFilter: 'ALL',
+      stationViewMode: 'map',
+      qrInputCode: 'OCPP-JMJ-ILIGAN01-BAY-S1',
+    };
+
+    let chargingLoopInterval = null;
+    let toastTimeout = null;
+
+    // Helpers
+    function formatPHP(val) {
+      return `₱${Number(val || 0).toLocaleString('en-PH', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2,
+      })}`;
+    }
+
+    function getActiveVehicle() {
+      return state.vehicles.find((v) => v.id === state.selectedVehicleId) || null;
+    }
+
+    function getConnectedStation() {
+      return PH_SOLAR_STATIONS.find((s) => s.id === state.connectedStationId) || PH_SOLAR_STATIONS[0];
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    // Toast Notification
+    function triggerToast(title, subtitle = '', tone = 'emerald') {
+      if (isPreviewLocked) return;
+      const container = document.getElementById('toast-container');
+      const box = document.getElementById('toast-box');
+      const icon = document.getElementById('toast-icon');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-subtitle').textContent = subtitle;
+
+      if (tone === 'amber') {
+        box.className =
+          'p-3 rounded-2xl border backdrop-blur-xl shadow-2xl flex items-start justify-between gap-2 bg-amber-950/95 border-amber-500/50 text-amber-100';
+        icon.className = 'w-4 h-4 mt-0.5 shrink-0 text-amber-400';
+      } else {
+        box.className =
+          'p-3 rounded-2xl border backdrop-blur-xl shadow-2xl flex items-start justify-between gap-2 bg-slate-900/95 border-emerald-500/50 text-white';
+        icon.className = 'w-4 h-4 mt-0.5 shrink-0 text-emerald-400';
+      }
+
+      container.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(hideToast, 3800);
+    }
+
+    function hideToast() {
+      document.getElementById('toast-container').classList.add('hidden');
+    }
+
+    // Theme Toggle
+    function toggleTheme() {
+      if (isPreviewLocked) return;
+      state.darkMode = !state.darkMode;
+      const body = document.getElementById('body-root');
+      const chassis = document.getElementById('phone-chassis');
+      const header = document.getElementById('app-header');
+      const nav = document.getElementById('bottom-nav');
+      const deskBtn = document.getElementById('desktop-theme-btn');
+      const deskLabel = document.getElementById('desktop-theme-label');
+
+      if (state.darkMode) {
+        document.documentElement.classList.add('dark');
+        body.className =
+          'jmj-outer-dark min-h-screen w-full flex flex-col items-center justify-center p-0 sm:p-4 md:p-6 transition-colors duration-300';
+        chassis.className =
+          'relative z-10 w-full sm:w-[440px] h-[100dvh] sm:h-[876px] sm:rounded-[44px] sm:border-[2px] flex flex-col overflow-hidden transition-all duration-300 jmj-chassis-dark';
+        header.className =
+          'relative z-20 shrink-0 px-4 pt-3 pb-3 border-b backdrop-blur-2xl bg-slate-950/55 border-white/10 shadow-[0_4px_24px_rgba(2,6,23,0.4)]';
+        nav.className =
+          'relative z-20 shrink-0 px-2 py-2 border-t backdrop-blur-2xl bg-slate-950/65 border-white/10 shadow-[0_-4px_24px_rgba(2,6,23,0.45)]';
+        deskBtn.className =
+          'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition glass-card-dark';
+        deskLabel.textContent = 'Glass Light';
+      } else {
+        document.documentElement.classList.remove('dark');
+        body.className =
+          'jmj-outer-light min-h-screen w-full flex flex-col items-center justify-center p-0 sm:p-4 md:p-6 transition-colors duration-300';
+        chassis.className =
+          'relative z-10 w-full sm:w-[440px] h-[100dvh] sm:h-[876px] sm:rounded-[44px] sm:border-[2px] flex flex-col overflow-hidden transition-all duration-300 jmj-chassis-light';
+        header.className =
+          'relative z-20 shrink-0 px-4 pt-3 pb-3 border-b backdrop-blur-2xl bg-white/75 border-slate-200/80';
+        nav.className =
+          'relative z-20 shrink-0 px-2 py-2 border-t backdrop-blur-2xl bg-white/80 border-slate-200';
+        deskBtn.className =
+          'flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition glass-card-light';
+        deskLabel.textContent = 'Cyber Dark';
+      }
+      renderApp();
+    }
+
+    function cardClass() {
+      return state.darkMode ? 'glass-card-dark' : 'glass-card-light';
+    }
+    function subCardClass() {
+      return state.darkMode ? 'sub-card-dark' : 'sub-card-light';
+    }
+    function mutedClass() {
+      return state.darkMode ? 'text-slate-300/80' : 'text-slate-500';
+    }
+
+    // ========================================================================
+    // 5. LIVE CHARGING TELEMETRY & SIMULATION ENGINE
+    // ========================================================================
+    function startChargingSession() {
+      if (isPreviewLocked) return;
+      const veh = getActiveVehicle();
+      if (!veh) {
+        triggerToast('No Vehicle Registered', 'Register your commercial EV first to initiate OCPP handshake.', 'amber');
+        openModal('registerVehicle');
+        return;
+      }
+      if (state.walletBalance < 25.0) {
+        triggerToast(
+          'Insufficient PHP Wallet Balance',
+          'Cash in via GCash, Maya, or GoTyme Bank to start charging.',
+          'amber'
+        );
+        openModal('topUp');
+        return;
+      }
+      if (state.chargeGoalType === 'soc' && veh.soc >= state.targetSocLimit) {
+        triggerToast('Target SoC Already Reached', 'Increase target SoC slider above current battery %.', 'amber');
+        return;
+      }
+
+      if (state.chargingStatus === 'idle' || state.chargingStatus === 'completed') {
+        state.sessionStartSoc = veh.soc;
+        state.sessionKwhDelivered = 0;
+        state.sessionElapsedSec = 0;
+        state.curveHistory = [{ time: '00:00', soc: Number(veh.soc.toFixed(1)), kw: 0 }];
+      }
+
+      state.chargingStatus = 'charging';
+      triggerToast(
+        'JMJ Solar OCPP Handshake Active',
+        `Delivering solar energy to ${veh.plate} at ${state.connectedBayId}`,
+        'emerald'
+      );
+
+      clearInterval(chargingLoopInterval);
+      chargingLoopInterval = setInterval(runChargingTick, 1000);
+      renderApp();
+    }
+
+    function runChargingTick() {
+      if (state.chargingStatus !== 'charging' || isPreviewLocked) {
+        clearInterval(chargingLoopInterval);
+        return;
+      }
+      const veh = getActiveVehicle();
+      const station = getConnectedStation();
+      if (!veh) return;
+
+      const currentSoc = veh.soc;
+      const peakKw = Math.min(station.maxKw, veh.maxChargeKw);
+
+      let taperFactor = 1.0;
+      if (currentSoc < 15) taperFactor = 0.80;
+      else if (currentSoc <= 55) taperFactor = 0.97;
+      else if (currentSoc <= 80) taperFactor = 0.72;
+      else if (currentSoc <= 90) taperFactor = 0.42;
+      else taperFactor = 0.22;
+
+      const jitter = 1 + (Math.random() * 0.02 - 0.01);
+      const liveKw = Number((peakKw * taperFactor * jitter).toFixed(1));
+      const liveVoltage = Number((750 + (currentSoc / 100) * 90).toFixed(1));
+      const liveAmps = Number(((liveKw * 1000) / liveVoltage).toFixed(1));
+
+      // 1 tick = 15 simulated seconds of DC fast charging
+      const simulatedHours = 15 / 3600;
+      const kwhAdded = liveKw * simulatedHours;
+      const socAdded = (kwhAdded / veh.batteryCapacityKwh) * 100;
+      const nextSoc = Math.min(100, Number((currentSoc + socAdded).toFixed(2)));
+      const grossCostThisTick = kwhAdded * station.tariffPerKwh * 1.12;
+
+      veh.soc = nextSoc;
+      state.powerKw = liveKw;
+      state.voltage = liveVoltage;
+      state.amperage = liveAmps;
+      state.batteryTempC = Number((state.batteryTempC === 0 ? 28.5 : Math.min(42.0, state.batteryTempC + 0.05)).toFixed(1));
+      state.sessionKwhDelivered = Number((state.sessionKwhDelivered + kwhAdded).toFixed(2));
+      state.walletBalance = Number(Math.max(0, state.walletBalance - grossCostThisTick).toFixed(2));
+      state.sessionElapsedSec += 15;
+
+      const mins = Math.floor(state.sessionElapsedSec / 60);
+      const secs = state.sessionElapsedSec % 60;
+      const timeLabel = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+      state.curveHistory.push({
+        time: timeLabel,
+        soc: Number(nextSoc.toFixed(1)),
+        kw: liveKw,
+      });
+      if (state.curveHistory.length > 24) {
+        state.curveHistory.shift();
+      }
+
+      const updatedGrossPhp = state.sessionKwhDelivered * station.tariffPerKwh * 1.12;
+      const reachedSocGoal = state.chargeGoalType === 'soc' && nextSoc >= state.targetSocLimit;
+      const reachedKwhGoal = state.chargeGoalType === 'kwh' && state.sessionKwhDelivered >= state.targetKwhLimit;
+      const reachedBudgetGoal = state.chargeGoalType === 'budget' && updatedGrossPhp >= state.targetBudgetLimit;
+
+      if (state.walletBalance <= 0.5) {
+        finalizeChargingSession('Wallet Balance Depleted');
+        return;
+      }
+      if (reachedSocGoal || reachedKwhGoal || reachedBudgetGoal || nextSoc >= 100) {
+        finalizeChargingSession('Target Limit Reached');
+        return;
+      }
+
+      renderApp();
+    }
+
+    function pauseChargingSession() {
+      if (isPreviewLocked) return;
+      state.chargingStatus = 'paused';
+      state.powerKw = 0;
+      state.amperage = 0;
+      clearInterval(chargingLoopInterval);
+      triggerToast('Session Paused', 'Dispenser locked. Idle fee applies after 10-minute grace period.', 'amber');
+      renderApp();
+    }
+
+    function finalizeChargingSession(reason = 'Stopped by Operator') {
+      clearInterval(chargingLoopInterval);
+      state.chargingStatus = 'completed';
+      state.powerKw = 0;
+      state.amperage = 0;
+      state.voltage = 0;
+
+      const veh = getActiveVehicle();
+      const station = getConnectedStation();
+
+      if (state.sessionKwhDelivered > 0.01 && veh) {
+        const vatableSales = Number((state.sessionKwhDelivered * station.tariffPerKwh).toFixed(2));
+        const vatAmount = Number((vatableSales * 0.12).toFixed(2));
+        const totalPhp = Number((vatableSales + vatAmount).toFixed(2));
+        const nowStr = new Date().toLocaleString('en-PH', {
+          month: 'short',
+          day: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit',
+        });
+
+        const officialReceipt = {
+          id: `OR-JMJ-${Math.floor(100000 + Math.random() * 900000)}`,
+          ocppTxId: `OCPP-${Math.floor(1000000 + Math.random() * 9000000)}`,
+          date: nowStr,
+          stationName: station.name,
+          bayId: state.connectedBayId,
+          vehicleName: veh.name,
+          plate: veh.plate,
+          type: 'charge',
+          kwhDelivered: Number(state.sessionKwhDelivered.toFixed(2)),
+          durationMin: Math.max(1, Math.round(state.sessionElapsedSec / 60)),
+          ratePerKwh: station.tariffPerKwh,
+          vatableSales,
+          vatAmount,
+          total: totalPhp,
+          paymentMethod: 'JMJ Corporate PHP Wallet',
+          startSoc: Math.round(state.sessionStartSoc),
+          endSoc: Math.round(veh.soc),
+        };
+
+        state.transactions.unshift(officialReceipt);
+        triggerToast(
+          `Session Settled (${reason})`,
+          `${state.sessionKwhDelivered.toFixed(2)} kWh • BIR Receipt ${officialReceipt.id}`,
+          'emerald'
+        );
+      }
+
+      renderApp();
+    }
+
+    // ========================================================================
+    // 6. SVG DUAL-AXIS CHARGING PERCENTAGE & POWER CURVE RENDERER
+    // ========================================================================
+    function renderChargingCurveSvg() {
+      if (state.curveHistory.length === 0) {
+        return `
+          <div class="h-40 rounded-2xl border border-dashed border-white/15 flex flex-col items-center justify-center p-4 text-center ${subCardClass()}">
+            <i data-lucide="activity" class="w-6 h-6 text-cyan-400/70 mb-1.5"></i>
+            <p class="text-xs font-bold">No Active Telemetry Stream</p>
+            <p class="text-[11px] mt-0.5 max-w-[240px] ${mutedClass()}">
+              Start an official charging session to plot real-time SoC % and DC kW curves.
+            </p>
+          </div>
+        `;
+      }
+
+      const w = 340;
+      const h = 145;
+      const padL = 28;
+      const padR = 28;
+      const padT = 12;
+      const padB = 22;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const data = state.curveHistory;
+      const maxKwScale = 300;
+
+      const ptsSoc = data.map((d, i) => {
+        const x = padL + (data.length === 1 ? plotW / 2 : (i / (data.length - 1)) * plotW);
+        const y = padT + plotH - (d.soc / 100) * plotH;
+        return { x, y, label: d.time, soc: d.soc, kw: d.kw };
+      });
+
+      const ptsKw = data.map((d, i) => {
+        const x = padL + (data.length === 1 ? plotW / 2 : (i / (data.length - 1)) * plotW);
+        const y = padT + plotH - (Math.min(maxKwScale, d.kw) / maxKwScale) * plotH;
+        return { x, y };
+      });
+
+      const socPath = ptsSoc.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaPath =
+        ptsSoc.length > 1
+          ? `${socPath} L${ptsSoc[ptsSoc.length - 1].x.toFixed(1)},${padT + plotH} L${ptsSoc[0].x.toFixed(1)},${padT + plotH} Z`
+          : '';
+      const kwPath = ptsKw.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+
+      const lastPt = ptsSoc[ptsSoc.length - 1];
+      const firstPt = ptsSoc[0];
+
+      return `
+        <div class="w-full overflow-hidden">
+          <svg viewBox="0 0 ${w} ${h}" class="w-full h-44 overflow-visible">
+            <defs>
+              <linearGradient id="jmjCurveFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.4" />
+                <stop offset="100%" stop-color="#10b981" stop-opacity="0.0" />
+              </linearGradient>
+            </defs>
+
+            <!-- Grid lines -->
+            ${[0, 50, 100]
+              .map((pct) => {
+                const y = padT + plotH - (pct / 100) * plotH;
+                return `
+                  <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="rgba(148,163,184,0.16)" stroke-dasharray="3 3" />
+                  <text x="${padL - 5}" y="${y + 3}" text-anchor="end" fill="#10b981" font-size="8.5" font-family="JetBrains Mono">${pct}%</text>
+                  <text x="${w - padR + 5}" y="${y + 3}" text-anchor="start" fill="#38bdf8" font-size="8.5" font-family="JetBrains Mono">${Math.round((pct / 100) * maxKwScale)}</text>
+                `;
+              })
+              .join('')}
+
+            ${areaPath ? `<path d="${areaPath}" fill="url(#jmjCurveFill)" />` : ''}
+            ${ptsSoc.length > 1 ? `<path d="${socPath}" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" />` : ''}
+            ${ptsKw.length > 1 ? `<path d="${kwPath}" fill="none" stroke="#38bdf8" stroke-width="2" stroke-dasharray="4 2" stroke-linecap="round" />` : ''}
+
+            <!-- Active Endpoint Pulse -->
+            <circle cx="${lastPt.x}" cy="${lastPt.y}" r="4" fill="#10b981" stroke="#ffffff" stroke-width="1.5" />
+
+            <!-- X Axis Labels -->
+            <text x="${firstPt.x}" y="${h - 4}" text-anchor="start" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono">${firstPt.label}</text>
+            ${
+              ptsSoc.length > 1
+                ? `<text x="${lastPt.x}" y="${h - 4}" text-anchor="end" fill="#94a3b8" font-size="8.5" font-family="JetBrains Mono">${lastPt.label}</text>`
+                : ''
+            }
+          </svg>
+        </div>
+      `;
+    }
+
+    // ========================================================================
+    // 7. TAB VIEWS RENDERERS
+    // ========================================================================
+    function renderDashboardTab() {
+      const veh = getActiveVehicle();
+      const station = getConnectedStation();
+      const soc = veh ? veh.soc : 0;
+      const rangeKm = veh ? Math.round((veh.soc / 100) * veh.batteryCapacityKwh * veh.efficiencyKmPerKwh) : 0;
+      const grossSessionPhp = Number((state.sessionKwhDelivered * station.tariffPerKwh * 1.12).toFixed(2));
+
+      const radius = 74;
+      const circumference = 2 * Math.PI * radius;
+      const offset = circumference - (soc / 100) * circumference;
+
+      return `
+        <!-- High-Tech Glassmorphism Solar Wallet & PH Payment Quick-Load Card -->
+        <div class="relative overflow-hidden rounded-3xl p-4 bg-gradient-to-br from-blue-950/80 via-cyan-950/70 to-slate-900/80 backdrop-blur-2xl border border-cyan-400/35 text-white shadow-[0_12px_36px_rgba(6,182,212,0.18),inset_0_1px_0_0_rgba(255,255,255,0.18)]">
+          <div class="absolute -right-10 -top-10 w-36 h-36 rounded-full bg-amber-400/20 blur-2xl pointer-events-none"></div>
+          <div class="absolute -left-10 -bottom-10 w-36 h-36 rounded-full bg-cyan-400/20 blur-2xl pointer-events-none"></div>
+
+          <div class="flex items-start justify-between relative z-10">
+            <div>
+              <div class="flex items-center gap-1.5 text-cyan-200 text-[10px] font-black uppercase tracking-widest">
+                <i data-lucide="wallet" class="w-3.5 h-3.5 text-amber-300"></i>
+                <span>JMJ Commercial PHP Wallet</span>
+              </div>
+              <div class="flex items-baseline gap-2 mt-1">
+                <span class="text-3xl font-black tracking-tight bg-gradient-to-r from-white via-cyan-100 to-amber-200 bg-clip-text text-transparent">
+                  ${formatPHP(state.walletBalance)}
+                </span>
+              </div>
+              <div class="flex items-center gap-1.5 mt-2 text-[10px] text-slate-200 font-semibold">
+                <span class="px-2 py-0.5 rounded-md bg-sky-500/25 border border-sky-400/30 text-sky-200">GCash</span>
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/30 text-emerald-200">Maya</span>
+                <span class="px-2 py-0.5 rounded-md bg-cyan-500/25 border border-cyan-400/30 text-cyan-200">GoTyme</span>
+              </div>
+            </div>
+
+            <button
+              onclick="openModal('topUp')"
+              class="flex items-center gap-1.5 px-3.5 py-2.5 rounded-2xl bg-gradient-to-r from-amber-400 via-amber-300 to-cyan-300 text-slate-950 text-xs font-black shadow-[0_0_24px_rgba(251,191,36,0.35)] hover:brightness-110 active:scale-95 transition"
+            >
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Cash In</span>
+            </button>
+          </div>
+
+          <div class="mt-3 pt-2.5 border-t border-white/15 flex items-center justify-between text-[11px] text-cyan-50 relative z-10">
+            <div class="flex items-center gap-1.5 truncate">
+              <i data-lucide="sun" class="w-3.5 h-3.5 shrink-0 text-amber-300"></i>
+              <span class="truncate font-medium">
+                ${escapeHtml(station.name)} • <strong class="text-amber-300">${escapeHtml(state.connectedBayId)}</strong>
+              </span>
+            </div>
+            <span class="shrink-0 font-bold bg-slate-950/50 backdrop-blur-md px-2.5 py-0.5 rounded-lg border border-white/15 text-cyan-300">
+              ₱${station.tariffPerKwh.toFixed(2)}/kWh
+            </span>
+          </div>
+        </div>
+
+        ${
+          state.reservedBayInfo
+            ? `
+          <div class="p-3 rounded-2xl bg-cyan-500/10 border border-cyan-400/35 flex items-center justify-between">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="shield-check" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+              <div>
+                <p class="text-xs font-bold text-cyan-300">
+                  Bay ${escapeHtml(state.reservedBayInfo.bayId)} Reserved (${state.reservedBayInfo.power} kW)
+                </p>
+                <p class="text-[11px] opacity-80">${escapeHtml(state.reservedBayInfo.stationName)}</p>
+              </div>
+            </div>
+            <button onclick="clearReservation()" class="text-[11px] font-bold px-2 py-1 rounded-lg bg-cyan-500/20 text-cyan-300">
+              Clear
+            </button>
+          </div>
+        `
+            : ''
+        }
+
+        <!-- STATE OF CHARGE (SoC %) RADIAL GAUGE CARD -->
+        <div class="relative overflow-hidden rounded-3xl p-4 ${cardClass()}">
+          <div class="absolute inset-x-8 top-0 h-[1px] bg-gradient-to-r from-transparent via-cyan-400/60 to-transparent"></div>
+
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-widest text-cyan-400">
+                State of Charge (SoC %)
+              </span>
+              <h2 class="text-sm font-extrabold flex items-center gap-1.5">
+                <span>${veh ? escapeHtml(veh.name) : 'Awaiting Commercial EV'}</span>
+                ${
+                  state.chargingStatus === 'charging'
+                    ? `<span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                        LIVE SOLAR
+                      </span>`
+                    : ''
+                }
+              </h2>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] uppercase block ${mutedClass()}">Est. Range</span>
+              <span class="text-sm font-black text-cyan-300">${rangeKm} km</span>
+            </div>
+          </div>
+
+          <!-- Circular SoC Gauge + Live Telemetry Pods -->
+          <div class="flex items-center justify-between gap-3 my-2">
+            <div class="relative w-[172px] h-[172px] flex items-center justify-center shrink-0">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 180 180">
+                <defs>
+                  <linearGradient id="jmjSocGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FBBF24" />
+                    <stop offset="50%" stop-color="#38BDF8" />
+                    <stop offset="100%" stop-color="#10B981" />
+                  </linearGradient>
+                </defs>
+                <circle
+                  cx="90"
+                  cy="90"
+                  r="${radius}"
+                  stroke="${state.darkMode ? 'rgba(255,255,255,0.08)' : '#e2e8f0'}"
+                  stroke-width="14"
+                  fill="transparent"
+                />
+                <circle
+                  cx="90"
+                  cy="90"
+                  r="${radius}"
+                  stroke="url(#jmjSocGrad)"
+                  stroke-width="14"
+                  stroke-dasharray="${circumference}"
+                  stroke-dashoffset="${offset}"
+                  stroke-linecap="round"
+                  fill="transparent"
+                  class="transition-all duration-500 ease-out"
+                />
+              </svg>
+
+              <div class="absolute inset-0 flex flex-col items-center justify-center text-center">
+                <i data-lucide="sun" class="w-4 h-4 mb-0.5 ${
+                  state.chargingStatus === 'charging' ? 'text-amber-400 animate-spin' : 'text-amber-300/70'
+                }"></i>
+                <div class="text-3xl font-black tracking-tight leading-none">
+                  ${soc.toFixed(1)}<span class="text-base font-bold text-cyan-400">%</span>
+                </div>
+                <span class="text-[10px] font-semibold mt-1 ${mutedClass()}">
+                  ${veh ? `Target ${state.targetSocLimit}%` : 'No EV Linked'}
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Side Glass Telemetry Pods -->
+            <div class="flex-1 space-y-2">
+              <div class="p-2.5 rounded-2xl ${subCardClass()}">
+                <span class="text-[10px] uppercase font-bold tracking-wider block ${mutedClass()}">
+                  Energy Delivered
+                </span>
+                <div class="flex items-baseline justify-between mt-0.5">
+                  <span class="text-lg font-black text-cyan-300">${state.sessionKwhDelivered.toFixed(2)}</span>
+                  <span class="text-xs font-bold opacity-75">kWh</span>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-2xl ${subCardClass()}">
+                <span class="text-[10px] uppercase font-bold tracking-wider block ${mutedClass()}">
+                  Session Cost (12% VAT)
+                </span>
+                <div class="flex items-baseline justify-between mt-0.5">
+                  <span class="text-base font-black">${formatPHP(grossSessionPhp)}</span>
+                </div>
+              </div>
+
+              <div class="p-2.5 rounded-2xl ${subCardClass()}">
+                <span class="text-[10px] uppercase font-bold tracking-wider block ${mutedClass()}">
+                  Solar PV Mix
+                </span>
+                <div class="flex items-baseline justify-between mt-0.5">
+                  <span class="text-sm font-black text-amber-300">${station.solarSharePct}% Clean PV</span>
+                  <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-400"></i>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          ${
+            !veh
+              ? `
+            <div class="mt-3 p-3.5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-cyan-500/10 to-blue-500/15 border border-amber-400/35 backdrop-blur-xl text-center">
+              <p class="text-xs font-bold text-amber-300">Official Fleet Registry Empty</p>
+              <p class="text-[11px] mt-0.5 mb-2.5 ${mutedClass()}">
+                Register your commercial vehicle plate & battery capacity to begin charging.
+              </p>
+              <button
+                onclick="openModal('registerVehicle')"
+                class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-400 via-amber-300 to-cyan-300 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-[0_0_20px_rgba(251,191,36,0.25)] hover:brightness-105 transition"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Register Official Commercial EV</span>
+              </button>
+            </div>
+          `
+              : `
+            <div class="mt-2 pt-3 border-t ${state.darkMode ? 'border-white/10' : 'border-slate-200'}">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-[11px] font-semibold ${mutedClass()}">Auto-Stop Limit:</span>
+                <div class="flex gap-1">
+                  ${[
+                    { id: 'soc', label: 'SoC %' },
+                    { id: 'kwh', label: 'kWh Cap' },
+                    { id: 'budget', label: 'Peso ₱' },
+                  ]
+                    .map(
+                      (m) => `
+                    <button
+                      onclick="setGoalType('${m.id}')"
+                      class="px-2 py-0.5 rounded-md text-[10px] font-bold transition ${
+                        state.chargeGoalType === m.id ? 'bg-cyan-400 text-slate-950' : `${subCardClass()} opacity-75`
+                      }"
+                    >
+                      ${m.label}
+                    </button>
+                  `
+                    )
+                    .join('')}
+                </div>
+              </div>
+
+              ${
+                state.chargeGoalType === 'soc'
+                  ? `
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>Target Battery Level</span>
+                    <span class="text-cyan-300">${state.targetSocLimit}%</span>
+                  </div>
+                  <input type="range" min="20" max="100" step="5" value="${state.targetSocLimit}" oninput="updateGoalSlider(this.value)" class="w-full cursor-pointer" />
+                </div>
+              `
+                  : state.chargeGoalType === 'kwh'
+                  ? `
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>Max Energy Cap</span>
+                    <span class="text-cyan-300">${state.targetKwhLimit} kWh</span>
+                  </div>
+                  <input type="range" min="5" max="250" step="5" value="${state.targetKwhLimit}" oninput="updateGoalSlider(this.value)" class="w-full cursor-pointer" />
+                </div>
+              `
+                  : `
+                <div>
+                  <div class="flex justify-between text-xs font-bold mb-1">
+                    <span>Max Peso Spend</span>
+                    <span class="text-cyan-300">${formatPHP(state.targetBudgetLimit)}</span>
+                  </div>
+                  <input type="range" min="100" max="5000" step="100" value="${state.targetBudgetLimit}" oninput="updateGoalSlider(this.value)" class="w-full cursor-pointer" />
+                </div>
+              `
+              }
+            </div>
+
+            <div class="mt-3.5 flex items-center gap-2.5">
+              ${
+                state.chargingStatus !== 'charging'
+                  ? `
+                <button
+                  onclick="startChargingSession()"
+                  class="flex-1 py-3.5 px-4 rounded-2xl bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 hover:brightness-110 text-slate-950 font-black text-sm shadow-[0_0_25px_rgba(56,189,248,0.3)] flex items-center justify-center gap-2 active:scale-[0.98] transition"
+                >
+                  <i data-lucide="play" class="w-4 h-4"></i>
+                  <span>${state.chargingStatus === 'paused' ? 'Resume Solar Charge' : 'Start Solar Charge'}</span>
+                </button>
+              `
+                  : `
+                <button
+                  onclick="pauseChargingSession()"
+                  class="flex-1 py-3.5 px-4 rounded-2xl bg-amber-500/20 backdrop-blur-xl border border-amber-400/40 text-amber-300 font-bold text-sm flex items-center justify-center gap-2 transition"
+                >
+                  <i data-lucide="pause" class="w-4 h-4"></i>
+                  <span>Pause</span>
+                </button>
+                <button
+                  onclick="finalizeChargingSession('Stopped by Operator')"
+                  class="flex-1 py-3.5 px-4 rounded-2xl bg-rose-500 hover:bg-rose-400 text-white font-black text-sm shadow-lg shadow-rose-500/25 flex items-center justify-center gap-2 transition"
+                >
+                  <i data-lucide="power" class="w-4 h-4"></i>
+                  <span>Stop & Receipt</span>
+                </button>
+              `
+              }
+            </div>
+          `
+          }
+        </div>
+
+        <!-- 4 DIGITAL TELEMETRY METERS -->
+        <div>
+          <div class="flex items-center justify-between mb-2 px-1">
+            <h3 class="text-xs font-black uppercase tracking-wider flex items-center gap-1.5">
+              <i data-lucide="gauge" class="w-3.5 h-3.5 text-cyan-400"></i>
+              <span>Digital Dispenser Meters</span>
+            </h3>
+            <span class="text-[10px] font-mono ${mutedClass()}">${station.ocppId}</span>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div class="p-3 rounded-2xl ${cardClass()}">
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="${mutedClass()}">DC Power</span>
+                <i data-lucide="zap" class="w-3.5 h-3.5 text-emerald-400"></i>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="text-2xl font-black font-mono text-emerald-400">${state.powerKw.toFixed(1)}</span>
+                <span class="text-xs font-bold opacity-70">kW</span>
+              </div>
+              <div class="w-full h-1.5 bg-white/10 rounded-full mt-2 overflow-hidden">
+                <div class="h-full bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 transition-all duration-300" style="width: ${Math.min(100, (state.powerKw / station.maxKw) * 100)}%"></div>
+              </div>
+            </div>
+
+            <div class="p-3 rounded-2xl ${cardClass()}">
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="${mutedClass()}">Bus Voltage</span>
+                <i data-lucide="activity" class="w-3.5 h-3.5 text-cyan-400"></i>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="text-2xl font-black font-mono text-cyan-400">${state.voltage.toFixed(0)}</span>
+                <span class="text-xs font-bold opacity-70">V</span>
+              </div>
+              <p class="text-[10px] mt-1.5 ${mutedClass()}">
+                ${state.chargingStatus === 'charging' ? '800V DC Active' : 'Standby Ready'}
+              </p>
+            </div>
+
+            <div class="p-3 rounded-2xl ${cardClass()}">
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="${mutedClass()}">DC Current</span>
+                <i data-lucide="battery-charging" class="w-3.5 h-3.5 text-sky-400"></i>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="text-2xl font-black font-mono text-sky-400">${state.amperage.toFixed(1)}</span>
+                <span class="text-xs font-bold opacity-70">A</span>
+              </div>
+              <p class="text-[10px] mt-1.5 ${mutedClass()}">Liquid-Cooled CCS2</p>
+            </div>
+
+            <div class="p-3 rounded-2xl ${cardClass()}">
+              <div class="flex items-center justify-between text-[11px] mb-1">
+                <span class="${mutedClass()}">Pack Temp</span>
+                <i data-lucide="thermometer" class="w-3.5 h-3.5 text-amber-400"></i>
+              </div>
+              <div class="flex items-baseline gap-1">
+                <span class="text-2xl font-black font-mono text-amber-300">${state.batteryTempC.toFixed(1)}</span>
+                <span class="text-xs font-bold opacity-70">°C</span>
+              </div>
+              <p class="text-[10px] mt-1.5 ${mutedClass()}">
+                ${state.batteryTempC > 0 ? 'BMS Thermal Nominal' : 'Awaiting BMS Link'}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- LIVE CHARGING PERCENTAGE GRAPH -->
+        <div class="p-4 rounded-3xl ${cardClass()}">
+          <div class="flex items-center justify-between mb-3">
+            <div>
+              <h3 class="text-xs font-black uppercase tracking-wider">
+                Charging Percentage & Power Curve
+              </h3>
+              <p class="text-[11px] ${mutedClass()}">
+                Live SoC % progression & kW acceptance graph
+              </p>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-bold">
+              <span class="flex items-center gap-1 text-emerald-400">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span> SoC %
+              </span>
+              <span class="flex items-center gap-1 text-cyan-400">
+                <span class="w-2 h-2 rounded-full bg-cyan-400"></span> kW
+              </span>
+            </div>
+          </div>
+          ${renderChargingCurveSvg()}
+        </div>
+      `;
+    }
+
+    function renderStationsTab() {
+      const filtered = PH_SOLAR_STATIONS.filter((st) => {
+        const q = state.stationSearch.toLowerCase();
+        const matchesQuery =
+          st.name.toLowerCase().includes(q) ||
+          st.address.toLowerCase().includes(q) ||
+          st.ocppId.toLowerCase().includes(q);
+        const matchesConn = state.connectorFilter === 'ALL' || st.connectors.includes(state.connectorFilter);
+        return matchesQuery && matchesConn;
+      });
+
+      return `
+        <div class="space-y-3">
+          <div class="flex items-center gap-2">
+            <div class="flex-1 flex items-center gap-2 px-3 py-2.5 rounded-2xl ${cardClass()}">
+              <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0"></i>
+              <input
+                type="text"
+                value="${escapeHtml(state.stationSearch)}"
+                oninput="updateStationSearch(this.value)"
+                placeholder="Search Iligan, CDO, Davao, Cebu, BGC..."
+                class="bg-transparent text-xs w-full focus:outline-none"
+              />
+            </div>
+            <div class="flex p-1 rounded-xl ${cardClass()}">
+              <button
+                onclick="setStationView('map')"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                  state.stationViewMode === 'map' ? 'bg-cyan-400 text-slate-950' : mutedClass()
+                }"
+              >
+                Map
+              </button>
+              <button
+                onclick="setStationView('list')"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-bold transition ${
+                  state.stationViewMode === 'list' ? 'bg-cyan-400 text-slate-950' : mutedClass()
+                }"
+              >
+                List
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
+            ${['ALL', 'CCS2', 'GB/T', 'Type 2', 'CHAdeMO']
+              .map(
+                (conn) => `
+              <button
+                onclick="setConnectorFilter('${conn}')"
+                class="px-2.5 py-1 rounded-full text-[11px] font-bold shrink-0 transition ${
+                  state.connectorFilter === conn
+                    ? 'bg-cyan-400 text-slate-950'
+                    : `${cardClass()} ${mutedClass()}`
+                }"
+              >
+                ${conn === 'ALL' ? 'All Connectors' : conn}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+
+          ${
+            state.stationViewMode === 'map'
+              ? `
+            <div class="relative h-56 w-full rounded-3xl overflow-hidden border border-cyan-400/35 bg-[#041019]">
+              <svg class="absolute inset-0 w-full h-full opacity-35" viewBox="0 0 400 240">
+                <path d="M0 75 L400 115" stroke="#1e293b" stroke-width="8" />
+                <path d="M135 0 L195 240" stroke="#1e293b" stroke-width="10" />
+                <path d="M295 0 L235 240" stroke="#0d9488" stroke-width="3" stroke-dasharray="6 6" />
+                <circle cx="200" cy="120" r="85" stroke="#1e293b" stroke-width="1" fill="none" />
+                <circle cx="200" cy="120" r="145" stroke="#1e293b" stroke-width="1" fill="none" />
+              </svg>
+
+              ${filtered
+                .map((st) => {
+                  const isSel = state.connectedStationId === st.id;
+                  return `
+                  <button
+                    onclick="openStationModal('${st.id}')"
+                    style="left: ${st.coords.x}%; top: ${st.coords.y}%;"
+                    class="absolute -translate-x-1/2 -translate-y-1/2 z-20 flex flex-col items-center group"
+                  >
+                    <div class="px-2.5 py-1 rounded-xl font-black text-[10px] shadow-lg flex items-center gap-1 border transition transform group-hover:scale-110 ${
+                      isSel
+                        ? 'bg-gradient-to-r from-amber-300 to-cyan-400 text-slate-950 border-white'
+                        : 'bg-slate-950/95 text-cyan-300 border-cyan-500/50'
+                    }">
+                      <i data-lucide="sun" class="w-3 h-3 text-amber-400"></i>
+                      <span>${st.maxKw}kW</span>
+                    </div>
+                  </button>
+                `;
+                })
+                .join('')}
+
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] text-slate-200 bg-slate-950/85 backdrop-blur-md px-3 py-1.5 rounded-xl border border-white/10">
+                <span>JMJ Solar Power Nationwide PH Grid</span>
+                <span class="text-cyan-300 font-bold">${filtered.length} Hubs Online</span>
+              </div>
+            </div>
+          `
+              : ''
+          }
+
+          <div class="space-y-2.5">
+            ${filtered
+              .map(
+                (st) => `
+              <div
+                onclick="openStationModal('${st.id}')"
+                class="p-3.5 rounded-2xl cursor-pointer transition hover:border-cyan-400/60 ${cardClass()}"
+              >
+                <div class="flex items-start justify-between gap-2">
+                  <div>
+                    <div class="flex items-center gap-1.5">
+                      <h4 class="text-xs font-extrabold">${escapeHtml(st.name)}</h4>
+                      ${
+                        state.connectedStationId === st.id
+                          ? `<span class="px-1.5 py-0.5 text-[9px] font-black rounded bg-cyan-500/20 text-cyan-300">SELECTED</span>`
+                          : ''
+                      }
+                    </div>
+                    <p class="text-[11px] mt-0.5 ${mutedClass()}">${escapeHtml(st.address)}</p>
+                  </div>
+                  <div class="text-right shrink-0">
+                    <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400">
+                      ${st.availableBays}/${st.totalBays} Free
+                    </span>
+                    <p class="text-xs font-black mt-1 text-amber-300">₱${st.tariffPerKwh.toFixed(2)}/kWh</p>
+                  </div>
+                </div>
+
+                <div class="mt-2.5 pt-2.5 border-t border-white/10 flex items-center justify-between">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-500/15 text-amber-300">
+                      ${st.solarSharePct}% Solar PV
+                    </span>
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-cyan-500/15 text-cyan-300">
+                      ${st.maxKw} kW
+                    </span>
+                    ${st.connectors
+                      .map(
+                        (c) =>
+                          `<span class="px-2 py-0.5 rounded-md text-[10px] font-semibold ${subCardClass()}">${c}</span>`
+                      )
+                      .join('')}
+                  </div>
+                  <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWalletTab() {
+      return `
+        <div class="space-y-3.5">
+          <!-- Corporate PHP Wallet Card -->
+          <div class="rounded-3xl p-4 bg-gradient-to-br from-blue-950/85 via-cyan-950/75 to-slate-900/85 backdrop-blur-2xl border border-cyan-400/35 text-white shadow-xl">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-black text-amber-300 uppercase tracking-wider">
+                JMJ Solar Corporate Wallet (PHP)
+              </span>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/20 text-emerald-300">
+                BIR VAT READY
+              </span>
+            </div>
+            <div class="text-3xl font-black mt-2">${formatPHP(state.walletBalance)}</div>
+            <p class="text-[11px] text-slate-300 mt-0.5">
+              BIR TIN: <span class="font-mono text-cyan-300">009-842-719-00000 (VAT)</span>
+            </p>
+
+            <div class="grid grid-cols-2 gap-2 mt-4">
+              <button
+                onclick="openModal('topUp')"
+                class="py-2.5 px-3 rounded-xl bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 text-slate-950 font-black text-xs flex items-center justify-center gap-1.5 shadow-md"
+              >
+                <i data-lucide="plus" class="w-4 h-4"></i>
+                <span>Cash In (PH)</span>
+              </button>
+              <button
+                onclick="exportBirCsv()"
+                class="py-2.5 px-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition"
+              >
+                <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                <span>Export BIR CSV</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Philippine Payment Gateways -->
+          <div class="p-3.5 rounded-2xl space-y-2 ${cardClass()}">
+            <div class="flex items-center justify-between mb-1">
+              <h4 class="text-xs font-black uppercase tracking-wider">Philippine Payment Gateways</h4>
+              <span class="text-[10px] font-bold text-emerald-400">QRPh Enabled</span>
+            </div>
+
+            ${PH_PAYMENT_METHODS.map(
+              (pm) => `
+              <button
+                onclick="selectGatewayAndOpen('${pm.id}')"
+                class="w-full p-2.5 rounded-xl flex items-center justify-between hover:border-cyan-400/50 transition ${subCardClass()}"
+              >
+                <div class="flex items-center gap-2.5 text-left">
+                  <div class="w-8 h-8 rounded-lg bg-gradient-to-br ${pm.accent} flex items-center justify-center text-white font-black text-xs shadow">
+                    ${pm.name.slice(0, 2).toUpperCase()}
+                  </div>
+                  <div>
+                    <p class="text-xs font-extrabold">${pm.name}</p>
+                    <p class="text-[10px] ${mutedClass()}">${pm.subtitle}</p>
+                  </div>
+                </div>
+                <span class="text-[10px] font-bold px-2 py-0.5 rounded-md ${pm.tagColor}">${pm.badge}</span>
+              </button>
+            `
+            ).join('')}
+          </div>
+
+          <!-- Auto-Reload Toggle -->
+          <div class="p-3.5 rounded-2xl flex items-center justify-between ${cardClass()}">
+            <div class="flex items-center gap-2.5">
+              <i data-lucide="refresh-cw" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+              <div>
+                <h4 class="text-xs font-bold">Fleet Auto-Reload (PHP)</h4>
+                <p class="text-[10px] ${mutedClass()}">
+                  Auto-credit ${formatPHP(state.autoReloadAmount)} below ${formatPHP(state.autoReloadThreshold)}
+                </p>
+              </div>
+            </div>
+            <button
+              onclick="toggleAutoReload()"
+              class="w-11 h-6 rounded-full p-0.5 transition ${state.autoReloadEnabled ? 'bg-emerald-500' : 'bg-slate-600'}"
+            >
+              <div class="w-5 h-5 rounded-full bg-white transition-transform ${
+                state.autoReloadEnabled ? 'translate-x-5' : 'translate-x-0'
+              }"></div>
+            </button>
+          </div>
+
+          <!-- Official BIR VAT Receipts & Ledger -->
+          <div>
+            <div class="flex items-center justify-between mb-2 px-1">
+              <h4 class="text-xs font-black uppercase tracking-wider">Official Receipts & VAT Ledger</h4>
+              <span class="text-[11px] ${mutedClass()}">${state.transactions.length} Records</span>
+            </div>
+
+            ${
+              state.transactions.length === 0
+                ? `
+              <div class="p-6 rounded-2xl border border-dashed text-center ${cardClass()}">
+                <i data-lucide="receipt" class="w-7 h-7 text-slate-500 mx-auto mb-2"></i>
+                <p class="text-xs font-bold">No Official Receipts Yet</p>
+                <p class="text-[11px] mt-1 ${mutedClass()}">
+                  Cash in via GCash, Maya, or GoTyme Bank or complete a solar charging session to generate BIR-compliant records.
+                </p>
+              </div>
+            `
+                : `
+              <div class="space-y-2">
+                ${state.transactions
+                  .map(
+                    (tx, idx) => `
+                  <div
+                    onclick="openReceiptModal(${idx})"
+                    class="p-3 rounded-2xl cursor-pointer hover:border-cyan-400/50 transition flex items-center justify-between ${cardClass()}"
+                  >
+                    <div class="flex items-center gap-2.5 min-w-0">
+                      <div class="p-2 rounded-xl shrink-0 ${
+                        tx.type === 'topup' ? 'bg-emerald-500/15 text-emerald-400' : 'bg-cyan-500/15 text-cyan-400'
+                      }">
+                        <i data-lucide="${tx.type === 'topup' ? 'arrow-down-left' : 'receipt'}" class="w-4 h-4"></i>
+                      </div>
+                      <div class="min-w-0">
+                        <p class="text-xs font-bold truncate">${escapeHtml(tx.stationName)}</p>
+                        <p class="text-[10px] truncate ${mutedClass()}">
+                          ${escapeHtml(tx.date)} • ${
+                      tx.type === 'charge'
+                        ? `${tx.kwhDelivered} kWh (${escapeHtml(tx.plate)})`
+                        : escapeHtml(tx.paymentMethod)
+                    }
+                        </p>
+                      </div>
+                    </div>
+
+                    <div class="text-right shrink-0 ml-2">
+                      <span class="text-xs font-black ${tx.type === 'topup' ? 'text-emerald-400' : ''}">
+                        ${tx.type === 'topup' ? `+${formatPHP(tx.total)}` : `-${formatPHP(tx.total)}`}
+                      </span>
+                      <span class="block text-[10px] text-cyan-400 font-semibold">BIR OR</span>
+                    </div>
+                  </div>
+                `
+                  )
+                  .join('')}
+              </div>
+            `
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderFleetTab() {
+      return `
+        <div class="space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 class="text-sm font-black">JMJ Commercial Fleet</h2>
+              <p class="text-[11px] ${mutedClass()}">Official registered EVs for OCPP & BMS dispatch</p>
+            </div>
+            <button
+              onclick="openModal('registerVehicle')"
+              class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-amber-400 to-cyan-400 text-slate-950 font-black text-xs flex items-center gap-1 shadow"
+            >
+              <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+              <span>Add EV</span>
+            </button>
+          </div>
+
+          ${
+            state.vehicles.length === 0
+              ? `
+            <div class="p-6 rounded-3xl border border-dashed text-center ${cardClass()}">
+              <i data-lucide="truck" class="w-9 h-9 text-cyan-400 mx-auto mb-2.5"></i>
+              <h3 class="text-sm font-black">No Vehicles Registered</h3>
+              <p class="text-xs mt-1 mb-4 ${mutedClass()}">
+                Add your commercial electric vans, trucks, or corporate fleet vehicles to enable live charging and billing.
+              </p>
+              <button
+                onclick="openModal('registerVehicle')"
+                class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 text-slate-950 font-black text-xs"
+              >
+                + Register First Official Vehicle
+              </button>
+            </div>
+          `
+              : `
+            <div class="space-y-2.5">
+              ${state.vehicles
+                .map((veh) => {
+                  const isSel = veh.id === state.selectedVehicleId;
+                  return `
+                  <div
+                    onclick="selectVehicle('${veh.id}')"
+                    class="p-3.5 rounded-2xl cursor-pointer transition ${
+                      isSel ? 'border border-cyan-400 bg-cyan-500/10 backdrop-blur-xl' : `${cardClass()} hover:border-slate-500`
+                    }"
+                  >
+                    <div class="flex items-start justify-between">
+                      <div class="flex items-center gap-2.5">
+                        <div class="p-2.5 rounded-xl ${isSel ? 'bg-cyan-400 text-slate-950' : subCardClass()}">
+                          <i data-lucide="truck" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                          <div class="flex items-center gap-1.5">
+                            <h3 class="text-xs font-extrabold">${escapeHtml(veh.name)}</h3>
+                            ${
+                              isSel
+                                ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-black bg-cyan-400 text-slate-950">ACTIVE</span>`
+                                : ''
+                            }
+                          </div>
+                          <p class="text-[11px] font-mono ${mutedClass()}">${escapeHtml(veh.plate)} • ${escapeHtml(veh.fleetId)}</p>
+                        </div>
+                      </div>
+
+                      <div class="text-right">
+                        <span class="text-base font-black text-emerald-400">${Math.round(veh.soc)}%</span>
+                        <span class="block text-[10px] ${mutedClass()}">SoC</span>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 pt-2.5 border-t border-white/10 grid grid-cols-3 gap-2 text-[11px]">
+                      <div>
+                        <span class="block text-[10px] ${mutedClass()}">Capacity</span>
+                        <span class="font-bold">${veh.batteryCapacityKwh} kWh</span>
+                      </div>
+                      <div>
+                        <span class="block text-[10px] ${mutedClass()}">Max DC</span>
+                        <span class="font-bold text-cyan-400">${veh.maxChargeKw} kW</span>
+                      </div>
+                      <div>
+                        <span class="block text-[10px] ${mutedClass()}">Connector</span>
+                        <span class="font-bold">${escapeHtml(veh.connector)}</span>
+                      </div>
+                    </div>
+                  </div>
+                `;
+                })
+                .join('')}
+            </div>
+          `
+          }
+
+          <!-- ISO 15118 Plug & Charge, Solar Priority & Off-Peak Scheduler -->
+          <div class="p-4 rounded-2xl space-y-3.5 ${cardClass()}">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="shield-check" class="w-5 h-5 text-emerald-400 shrink-0"></i>
+                <div>
+                  <h4 class="text-xs font-bold">ISO 15118 Plug & Charge</h4>
+                  <p class="text-[10px] ${mutedClass()}">Auto-authenticate commercial EV certificate on plug-in</p>
+                </div>
+              </div>
+              <button
+                onclick="togglePlugAndCharge()"
+                class="w-11 h-6 rounded-full p-0.5 transition ${state.plugAndCharge ? 'bg-emerald-400' : 'bg-slate-600'}"
+              >
+                <div class="w-5 h-5 rounded-full bg-slate-950 transition-transform ${
+                  state.plugAndCharge ? 'translate-x-5' : 'translate-x-0'
+                }"></div>
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-white/10 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <i data-lucide="sun" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                <div>
+                  <h4 class="text-xs font-bold">100% Solar PV Microgrid Priority</h4>
+                  <p class="text-[10px] ${mutedClass()}">Prioritize JMJ rooftop & BESS solar generation</p>
+                </div>
+              </div>
+              <button
+                onclick="toggleSolarPriority()"
+                class="w-11 h-6 rounded-full p-0.5 transition ${state.solarPriorityMode ? 'bg-amber-400' : 'bg-slate-600'}"
+              >
+                <div class="w-5 h-5 rounded-full bg-slate-950 transition-transform ${
+                  state.solarPriorityMode ? 'translate-x-5' : 'translate-x-0'
+                }"></div>
+              </button>
+            </div>
+
+            <div class="pt-3 border-t border-white/10">
+              <div class="flex items-center justify-between mb-2">
+                <div class="flex items-center gap-2.5">
+                  <i data-lucide="calendar" class="w-5 h-5 text-cyan-400 shrink-0"></i>
+                  <div>
+                    <h4 class="text-xs font-bold">Off-Peak Depot Charging Window</h4>
+                    <p class="text-[10px] ${mutedClass()}">Schedule overnight commercial fleet charging</p>
+                  </div>
+                </div>
+                <button
+                  onclick="toggleOffPeak()"
+                  class="w-11 h-6 rounded-full p-0.5 transition ${state.offPeakScheduleEnabled ? 'bg-cyan-400' : 'bg-slate-600'}"
+                >
+                  <div class="w-5 h-5 rounded-full bg-slate-950 transition-transform ${
+                    state.offPeakScheduleEnabled ? 'translate-x-5' : 'translate-x-0'
+                  }"></div>
+                </button>
+              </div>
+
+              ${
+                state.offPeakScheduleEnabled
+                  ? `
+                <div class="p-2.5 rounded-xl flex items-center justify-between text-xs ${subCardClass()}">
+                  <span class="font-semibold">Schedule Window</span>
+                  <select onchange="setOffPeakWindow(this.value)" class="bg-transparent font-bold text-cyan-400 focus:outline-none">
+                    <option value="22:00 - 05:00" ${state.offPeakWindow === '22:00 - 05:00' ? 'selected' : ''}>22:00 - 05:00 (₱17.50/kWh)</option>
+                    <option value="10:00 - 15:00" ${state.offPeakWindow === '10:00 - 15:00' ? 'selected' : ''}>10:00 - 15:00 Peak Solar (₱18.20/kWh)</option>
+                  </select>
+                </div>
+              `
+                  : ''
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnalyticsTab() {
+      const chargeTxs = state.transactions.filter((t) => t.type === 'charge');
+      const totalKwh = chargeTxs.reduce((acc, t) => acc + t.kwhDelivered, 0);
+      const totalSpent = chargeTxs.reduce((acc, t) => acc + t.total, 0);
+      const co2SavedKg = totalKwh * 0.71;
+      const chartData = chargeTxs
+        .slice(0, 7)
+        .reverse()
+        .map((t, idx) => ({ label: `S${idx + 1}`, kwh: t.kwhDelivered }));
+      const maxBarKwh = chartData.length > 0 ? Math.max(...chartData.map((d) => d.kwh), 1) : 1;
+
+      return `
+        <div class="space-y-3.5">
+          <div class="grid grid-cols-3 gap-2">
+            <div class="p-3 rounded-2xl ${cardClass()}">
+              <span class="text-[10px] font-bold uppercase block ${mutedClass()}">Total Energy</span>
+              <span class="text-sm font-black text-emerald-400 mt-0.5 block">${totalKwh.toFixed(1)} kWh</span>
+            </div>
+            <div class="p-3 rounded-2xl ${cardClass()}">
+              <span class="text-[10px] font-bold uppercase block ${mutedClass()}">Total Spend</span>
+              <span class="text-sm font-black text-cyan-400 mt-0.5 block">${formatPHP(totalSpent)}</span>
+            </div>
+            <div class="p-3 rounded-2xl ${cardClass()}">
+              <span class="text-[10px] font-bold uppercase block ${mutedClass()}">CO2 Offset</span>
+              <span class="text-sm font-black text-amber-300 mt-0.5 flex items-center gap-1">
+                <i data-lucide="leaf" class="w-3.5 h-3.5 text-emerald-400"></i> ${co2SavedKg.toFixed(1)} kg
+              </span>
+            </div>
+          </div>
+
+          <!-- Official Energy Bar Chart -->
+          <div class="p-4 rounded-3xl ${cardClass()}">
+            <div class="flex items-center justify-between mb-3">
+              <div>
+                <h3 class="text-xs font-black uppercase tracking-wider">Official Solar Energy Ledger (kWh)</h3>
+                <p class="text-[11px] ${mutedClass()}">Populated strictly from verified charging sessions</p>
+              </div>
+              <i data-lucide="bar-chart-3" class="w-4 h-4 text-emerald-400"></i>
+            </div>
+
+            ${
+              chartData.length === 0
+                ? `
+              <div class="h-40 rounded-2xl border border-dashed border-white/15 flex flex-col items-center justify-center p-4 text-center ${subCardClass()}">
+                <i data-lucide="bar-chart-3" class="w-6 h-6 text-slate-500 mb-1.5"></i>
+                <p class="text-xs font-bold">No Recorded Sessions</p>
+                <p class="text-[11px] mt-0.5 ${mutedClass()}">
+                  Session energy analytics will populate automatically once you complete a charge.
+                </p>
+              </div>
+            `
+                : `
+              <div class="h-40 flex items-end justify-around gap-2 pt-4 px-2">
+                ${chartData
+                  .map((d) => {
+                    const heightPct = Math.max(12, Math.round((d.kwh / maxBarKwh) * 100));
+                    return `
+                    <div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+                      <span class="text-[9px] font-mono font-bold text-cyan-300">${d.kwh.toFixed(1)}</span>
+                      <div class="w-full max-w-[34px] rounded-t-lg bg-gradient-to-t from-emerald-500 to-cyan-400 transition-all" style="height: ${heightPct}%"></div>
+                      <span class="text-[10px] font-mono ${mutedClass()}">${d.label}</span>
+                    </div>
+                  `;
+                  })
+                  .join('')}
+              </div>
+            `
+            }
+          </div>
+
+          <!-- 24/7 JMJ Solar Power NOC Support -->
+          <div class="p-4 rounded-2xl space-y-3 ${cardClass()}">
+            <div class="flex items-center justify-between">
+              <div>
+                <h4 class="text-xs font-black uppercase tracking-wider">JMJ Solar Power NOC • Philippines</h4>
+                <p class="text-[11px] ${mutedClass()}">24/7 OCPP remote dispenser diagnostics & dispatch</p>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400">
+                NOC Active
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button
+                onclick="triggerToast('JMJ Solar NOC Hotline', 'Connecting to Philippine Fleet Desk (+63 88 221-8890)...', 'emerald')"
+                class="p-3 rounded-xl flex items-center justify-center gap-2 text-xs font-bold hover:border-emerald-400/50 transition ${subCardClass()}"
+              >
+                <i data-lucide="phone-call" class="w-4 h-4 text-emerald-400"></i>
+                <span>Call JMJ NOC</span>
+              </button>
+
+              <button
+                onclick="openModal('fault')"
+                class="p-3 rounded-xl flex items-center justify-center gap-2 text-xs font-bold hover:border-amber-400/50 transition ${subCardClass()}"
+              >
+                <i data-lucide="wrench" class="w-4 h-4 text-amber-400"></i>
+                <span>Report Fault</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    // ========================================================================
+    // 8. MODAL CONTROLLERS (TOP-UP, REGISTER EV, BIR RECEIPT, STATION, QR, NOC)
+    // ========================================================================
+    function openModal(type, payload = null) {
+      if (isPreviewLocked) return;
+      const backdrop = document.getElementById('modal-backdrop');
+      const content = document.getElementById('modal-content');
+      content.className = `w-full rounded-3xl p-5 shadow-2xl max-h-[90%] overflow-y-auto ${cardClass()}`;
+
+      if (type === 'topUp') {
+        const activeGw = PH_PAYMENT_METHODS.find((g) => g.id === state.selectedGatewayId) || PH_PAYMENT_METHODS[0];
+        content.innerHTML = `
+          <div class="flex items-center justify-between mb-2">
+            <div>
+              <span class="text-[10px] font-black uppercase tracking-wider text-emerald-400">JMJ Solar Power Payment Gateway</span>
+              <h3 class="text-base font-black">Cash In PHP (₱) Balance</h3>
+            </div>
+            <button onclick="closeModal()" class="p-1 opacity-75 hover:opacity-100"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+
+          <label class="text-[11px] font-bold block mb-1.5 ${mutedClass()}">Choose Local Philippine Payment Channel</label>
+          <div class="grid grid-cols-2 gap-2 mb-3">
+            ${PH_PAYMENT_METHODS.map((gw) => {
+              const sel = state.selectedGatewayId === gw.id;
+              return `
+                <button
+                  type="button"
+                  onclick="selectGatewayInModal('${gw.id}')"
+                  class="p-2.5 rounded-2xl border text-left transition ${
+                    sel
+                      ? `bg-gradient-to-br ${gw.accent} text-white border-white shadow-lg`
+                      : `${subCardClass()} hover:border-slate-500`
+                  }"
+                >
+                  <div class="flex items-center justify-between">
+                    <span class="text-xs font-black">${gw.name}</span>
+                    ${sel ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
+                  </div>
+                  <span class="text-[10px] block mt-0.5 ${sel ? 'text-white/90' : mutedClass()}">${gw.badge}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <label class="text-[11px] font-bold block mb-1.5 ${mutedClass()}">Select Top-Up Amount (PHP)</label>
+          <div class="grid grid-cols-4 gap-2 mb-3">
+            ${['500', '1000', '2500', '5000']
+              .map(
+                (amt) => `
+              <button
+                type="button"
+                onclick="setTopUpPreset('${amt}')"
+                class="py-2 rounded-xl text-xs font-black transition ${
+                  state.topUpAmount === amt ? 'bg-cyan-400 text-slate-950' : subCardClass()
+                }"
+              >
+                ₱${Number(amt).toLocaleString()}
+              </button>
+            `
+              )
+              .join('')}
+          </div>
+
+          <div class="space-y-2.5 mb-4">
+            <div class="flex items-center px-3 py-2.5 rounded-xl ${subCardClass()}">
+              <span class="text-sm font-black mr-1.5 text-emerald-400">₱</span>
+              <input
+                type="number"
+                id="modal-topup-input"
+                value="${escapeHtml(state.topUpAmount)}"
+                oninput="state.topUpAmount = this.value"
+                class="bg-transparent text-sm font-bold w-full focus:outline-none"
+                placeholder="Enter PHP amount"
+              />
+            </div>
+
+            <div class="flex items-center gap-2 px-3 py-2.5 rounded-xl ${subCardClass()}">
+              <i data-lucide="smartphone" class="w-4 h-4 text-cyan-400 shrink-0"></i>
+              <input
+                type="text"
+                id="modal-payer-input"
+                value="${escapeHtml(state.payerAccountInput)}"
+                oninput="state.payerAccountInput = this.value"
+                class="bg-transparent text-xs font-semibold w-full focus:outline-none"
+                placeholder="${activeGw.accountPlaceholder}"
+              />
+            </div>
+          </div>
+
+          <button
+            onclick="submitPhilippineTopUp()"
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 text-slate-950 font-black text-sm shadow-lg"
+          >
+            Pay ${formatPHP(state.topUpAmount)} via ${activeGw.name}
+          </button>
+        `;
+      } else if (type === 'registerVehicle') {
+        content.innerHTML = `
+          <form onsubmit="submitRegisterVehicle(event)" class="space-y-3">
+            <div class="flex items-center justify-between">
+              <div>
+                <span class="text-[10px] font-black uppercase text-amber-400">Official Fleet Onboarding</span>
+                <h3 class="text-base font-black">Register Commercial EV</h3>
+              </div>
+              <button type="button" onclick="closeModal()" class="p-1 opacity-75"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold block mb-1 ${mutedClass()}">Vehicle Model / Make *</label>
+              <input type="text" id="reg-veh-name" required placeholder="e.g., BYD T3 Commercial / Foton eAumark" class="w-full p-2.5 rounded-xl text-xs font-semibold focus:outline-none ${subCardClass()}" />
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] font-bold block mb-1 ${mutedClass()}">LTO Plate Number *</label>
+                <input type="text" id="reg-veh-plate" required placeholder="e.g., NAE-4821" class="w-full p-2.5 rounded-xl text-xs font-mono font-bold uppercase focus:outline-none ${subCardClass()}" />
+              </div>
+              <div>
+                <label class="text-[11px] font-bold block mb-1 ${mutedClass()}">Fleet Asset ID</label>
+                <input type="text" id="reg-veh-fleet" placeholder="JMJ-FLT-001" class="w-full p-2.5 rounded-xl text-xs font-mono font-bold uppercase focus:outline-none ${subCardClass()}" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="text-[10px] font-bold block mb-1 ${mutedClass()}">Battery (kWh)</label>
+                <input type="number" id="reg-veh-kwh" value="100" class="w-full p-2.5 rounded-xl text-xs font-bold focus:outline-none ${subCardClass()}" />
+              </div>
+              <div>
+                <label class="text-[10px] font-bold block mb-1 ${mutedClass()}">Max DC (kW)</label>
+                <input type="number" id="reg-veh-kw" value="150" class="w-full p-2.5 rounded-xl text-xs font-bold focus:outline-none ${subCardClass()}" />
+              </div>
+              <div>
+                <label class="text-[10px] font-bold block mb-1 ${mutedClass()}">Current SoC %</label>
+                <input type="number" id="reg-veh-soc" min="1" max="99" value="25" class="w-full p-2.5 rounded-xl text-xs font-bold focus:outline-none ${subCardClass()}" />
+              </div>
+            </div>
+
+            <div>
+              <label class="text-[11px] font-bold block mb-1 ${mutedClass()}">Charging Port Standard</label>
+              <select id="reg-veh-conn" class="w-full p-2.5 rounded-xl text-xs font-bold focus:outline-none ${subCardClass()}">
+                <option value="CCS2">CCS2 (Philippine / EU Standard)</option>
+                <option value="GB/T">GB/T DC Fast (Commercial Trucks/Vans)</option>
+                <option value="Type 2">Type 2 AC</option>
+                <option value="CHAdeMO">CHAdeMO</option>
+              </select>
+            </div>
+
+            <button type="submit" class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-amber-400 via-emerald-400 to-cyan-400 text-slate-950 font-black text-xs shadow-lg">
+              Save & Bind Vehicle to JMJ Terminal
+            </button>
+          </form>
+        `;
+      } else if (type === 'receipt' && payload) {
+        const tx = payload;
+        content.innerHTML = `
+          <div class="flex items-center justify-between pb-3 border-b border-white/15">
+            <div class="flex items-center gap-2.5">
+              <div class="w-10 h-10 shrink-0 rounded-xl bg-white p-0.5 border border-amber-300/70 overflow-hidden">${JMJ_LOGO_SVG}</div>
+              <div>
+                <span class="text-[10px] font-black uppercase text-amber-300">JMJ Solar • BIR Official Receipt</span>
+                <h3 class="text-base font-black">${escapeHtml(tx.id)}</h3>
+              </div>
+            </div>
+            <button onclick="closeModal()" class="p-1 opacity-75"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+
+          <div class="py-3 space-y-2 text-xs">
+            <div class="flex justify-between"><span class="${mutedClass()}">Gateway / OCPP Ref</span><span class="font-mono font-bold">${escapeHtml(tx.ocppTxId)}</span></div>
+            <div class="flex justify-between"><span class="${mutedClass()}">Date & Time (PHT)</span><span class="font-semibold">${escapeHtml(tx.date)}</span></div>
+            <div class="flex justify-between"><span class="${mutedClass()}">Hub / Channel</span><span class="font-semibold">${escapeHtml(tx.stationName)}</span></div>
+            <div class="flex justify-between"><span class="${mutedClass()}">Plate / Account</span><span class="font-semibold">${escapeHtml(tx.plate)}</span></div>
+            ${
+              tx.type === 'charge'
+                ? `
+              <div class="my-2 border-t border-dashed border-slate-600"></div>
+              <div class="flex justify-between"><span class="${mutedClass()}">Energy Delivered</span><span class="font-bold text-emerald-400">${tx.kwhDelivered} kWh (${tx.startSoc}% → ${tx.endSoc}%)</span></div>
+              <div class="flex justify-between"><span class="${mutedClass()}">VATable Sales</span><span>${formatPHP(tx.vatableSales)}</span></div>
+              <div class="flex justify-between"><span class="${mutedClass()}">12% Philippine VAT</span><span>${formatPHP(tx.vatAmount)}</span></div>
+            `
+                : ''
+            }
+            <div class="pt-2 border-t border-white/15 flex justify-between items-baseline text-sm font-black">
+              <span>Total Amount (PHP)</span>
+              <span class="text-lg text-emerald-400">${formatPHP(tx.total)}</span>
+            </div>
+          </div>
+
+          <button
+            onclick="downloadSingleReceipt('${escapeHtml(tx.id)}')"
+            class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-cyan-400 text-slate-950 font-black text-xs flex items-center justify-center gap-2 mt-2"
+          >
+            <i data-lucide="download" class="w-4 h-4"></i>
+            <span>Download BIR VAT Official Receipt</span>
+          </button>
+        `;
+      } else if (type === 'station' && payload) {
+        const st = payload;
+        content.innerHTML = `
+          <div class="flex items-start justify-between mb-2">
+            <div>
+              <span class="text-[10px] font-black uppercase text-amber-400">${st.ocppId} • ${st.solarSharePct}% Solar PV</span>
+              <h3 class="text-base font-black">${escapeHtml(st.name)}</h3>
+              <p class="text-xs ${mutedClass()}">${escapeHtml(st.address)}</p>
+            </div>
+            <button onclick="closeModal()" class="p-1 opacity-75"><i data-lucide="x" class="w-5 h-5"></i></button>
+          </div>
+
+          <div class="p-3 rounded-2xl my-3 flex items-center justify-between ${subCardClass()}">
+            <div>
+              <span class="text-[10px] block ${mutedClass()}">Commercial Solar Rate</span>
+              <span class="text-sm font-black text-emerald-400">₱${st.tariffPerKwh.toFixed(2)} / kWh</span>
+            </div>
+            <div class="text-right">
+              <span class="text-[10px] block ${mutedClass()}">Idle Fee (After 10m)</span>
+              <span class="text-sm font-bold text-amber-400">₱${st.idleFeePerMin.toFixed(2)} / min</span>
+            </div>
+          </div>
+
+          <h4 class="text-xs font-black uppercase tracking-wider mb-2">Select Dispenser Bay</h4>
+          <div class="space-y-2">
+            ${st.bays
+              .map(
+                (bay) => `
+              <div class="p-3 rounded-2xl flex items-center justify-between ${subCardClass()}">
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-xs font-black">${bay.id}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-300">${bay.power} kW • ${bay.connector}</span>
+                  </div>
+                  <span class="text-[10px] font-semibold text-emerald-400">${bay.status}</span>
+                </div>
+                <div class="flex gap-1.5">
+                  <button onclick="reserveBay('${st.id}', '${bay.id}', ${bay.power})" class="px-2.5 py-1.5 rounded-xl bg-cyan-500/20 text-cyan-300 text-[11px] font-bold">Reserve</button>
+                  <button onclick="connectBay('${st.id}', '${bay.id}')" class="px-3 py-1.5 rounded-xl bg-emerald-400 text-slate-950 text-[11px] font-black">Connect</button>
+                </div>
+              </div>
+            `
+              )
+              .join('')}
+          </div>
+        `;
+      } else if (type === 'qr') {
+        content.innerHTML = `
+          <div class="text-center">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-black uppercase text-cyan-400">JMJ Solar QR Dispenser Pair</span>
+              <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <div class="relative mx-auto w-48 h-48 rounded-3xl border-2 border-cyan-400/70 bg-slate-950 flex items-center justify-center overflow-hidden my-3">
+              <i data-lucide="qr-code" class="w-28 h-28 text-cyan-400/85"></i>
+              <div class="absolute inset-x-0 h-0.5 bg-amber-400 shadow-[0_0_15px_#fbbf24] animate-scan"></div>
+            </div>
+            <p class="text-xs mb-3 ${mutedClass()}">Scan JMJ charger QR code or enter Stall OCPP ID:</p>
+            <input type="text" id="qr-stall-input" value="${escapeHtml(state.qrInputCode)}" oninput="state.qrInputCode = this.value" class="w-full p-2.5 rounded-xl text-center font-mono text-xs font-bold mb-3 ${subCardClass()}" />
+            <button onclick="submitQrPair()" class="w-full py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-cyan-400 text-slate-950 font-black text-xs">
+              Link Dispenser Terminal
+            </button>
+          </div>
+        `;
+      } else if (type === 'fault') {
+        const station = getConnectedStation();
+        content.innerHTML = `
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h3 class="text-sm font-black">JMJ NOC Hardware Fault Dispatch</h3>
+              <button onclick="closeModal()"><i data-lucide="x" class="w-5 h-5"></i></button>
+            </div>
+            <p class="text-xs mb-2 ${mutedClass()}">Hub: <strong>${escapeHtml(station.name)}</strong> (${escapeHtml(state.connectedBayId)})</p>
+            <textarea id="fault-text" rows="3" placeholder="Describe connector, solar inverter, or dispenser issue..." class="w-full p-3 rounded-xl text-xs mb-3 focus:outline-none ${subCardClass()}"></textarea>
+            <button onclick="submitFaultTicket()" class="w-full py-3 rounded-2xl bg-amber-400 text-slate-950 font-black text-xs">
+              Dispatch Priority Ticket
+            </button>
+          </div>
+        `;
+      }
+
+      backdrop.classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeModal() {
+      document.getElementById('modal-backdrop').classList.add('hidden');
+    }
+
+    // ========================================================================
+    // 9. USER INTERACTION HANDLERS
+    // ========================================================================
+    function switchTab(tabId) {
+      if (isPreviewLocked) return;
+      state.activeTab = tabId;
+      renderApp();
+    }
+
+    function setGoalType(type) {
+      state.chargeGoalType = type;
+      renderApp();
+    }
+
+    function updateGoalSlider(val) {
+      const n = Number(val);
+      if (state.chargeGoalType === 'soc') state.targetSocLimit = n;
+      else if (state.chargeGoalType === 'kwh') state.targetKwhLimit = n;
+      else state.targetBudgetLimit = n;
+      renderApp();
+    }
+
+    function selectGatewayInModal(gwId) {
+      state.selectedGatewayId = gwId;
+      openModal('topUp');
+    }
+
+    function selectGatewayAndOpen(gwId) {
+      state.selectedGatewayId = gwId;
+      openModal('topUp');
+    }
+
+    function setTopUpPreset(amt) {
+      state.topUpAmount = amt;
+      openModal('topUp');
+    }
+
+    function submitPhilippineTopUp() {
+      if (isPreviewLocked) return;
+      const amount = parseFloat(state.topUpAmount);
+      if (isNaN(amount) || amount < 50) {
+        triggerToast('Minimum Top-Up ₱50.00', 'Please enter a valid Philippine Peso amount.', 'amber');
+        return;
+      }
+      const gw = PH_PAYMENT_METHODS.find((g) => g.id === state.selectedGatewayId) || PH_PAYMENT_METHODS[0];
+      state.walletBalance = Number((state.walletBalance + amount).toFixed(2));
+      const nowStr = new Date().toLocaleString('en-PH', {
+        month: 'short',
+        day: '2-digit',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+
+      state.transactions.unshift({
+        id: `PAY-JMJ-${Math.floor(100000 + Math.random() * 900000)}`,
+        ocppTxId: `${gw.id.toUpperCase()}-${Math.floor(10000000 + Math.random() * 90000000)}`,
+        date: nowStr,
+        stationName: `Wallet Top-Up (${gw.name})`,
+        bayId: '-',
+        vehicleName: state.payerAccountInput.trim() || 'JMJ Fleet Account',
+        plate: 'PREPAID PHP',
+        type: 'topup',
+        kwhDelivered: 0,
+        durationMin: 0,
+        ratePerKwh: 0,
+        vatableSales: amount,
+        vatAmount: 0,
+        total: amount,
+        paymentMethod: `${gw.name}${state.payerAccountInput ? ` (${state.payerAccountInput})` : ''}`,
+        startSoc: 0,
+        endSoc: 0,
+      });
+
+      state.payerAccountInput = '';
+      closeModal();
+      triggerToast(`${gw.name} Payment Confirmed`, `+${formatPHP(amount)} credited to your JMJ Solar Wallet.`, 'emerald');
+      renderApp();
+    }
+
+    function submitRegisterVehicle(e) {
+      e.preventDefault();
+      if (isPreviewLocked) return;
+      const name = document.getElementById('reg-veh-name').value.trim();
+      const plate = document.getElementById('reg-veh-plate').value.trim().toUpperCase();
+      const fleetId = document.getElementById('reg-veh-fleet').value.trim().toUpperCase() || 'CORP-PH-01';
+      const batteryCapacityKwh = Math.max(20, Number(document.getElementById('reg-veh-kwh').value) || 100);
+      const maxChargeKw = Math.max(7, Number(document.getElementById('reg-veh-kw').value) || 150);
+      const initialSoc = Math.min(99, Math.max(1, Number(document.getElementById('reg-veh-soc').value) || 25));
+      const connector = document.getElementById('reg-veh-conn').value;
+
+      if (!name || !plate) return;
+
+      const created = {
+        id: `JMJ-VEH-${Date.now()}`,
+        name,
+        plate,
+        fleetId,
+        batteryCapacityKwh,
+        maxChargeKw,
+        efficiencyKmPerKwh: 3.4,
+        connector,
+        soc: initialSoc,
+      };
+
+      state.vehicles.push(created);
+      state.selectedVehicleId = created.id;
+      closeModal();
+      triggerToast('Official Vehicle Registered', `${created.name} (${created.plate}) bound to JMJ Fleet.`, 'emerald');
+      renderApp();
+    }
+
+    function selectVehicle(id) {
+      if (state.chargingStatus === 'charging') {
+        triggerToast('Session Active', 'Stop active charge before switching EV.', 'amber');
+        return;
+      }
+      state.selectedVehicleId = id;
+      const v = getActiveVehicle();
+      if (v) triggerToast('Vehicle Selected', `${v.name} (${v.plate})`, 'emerald');
+      renderApp();
+    }
+
+    function openStationModal(stId) {
+      const st = PH_SOLAR_STATIONS.find((s) => s.id === stId);
+      if (st) openModal('station', st);
+    }
+
+    function reserveBay(stId, bayId, power) {
+      const st = PH_SOLAR_STATIONS.find((s) => s.id === stId);
+      if (!st) return;
+      state.reservedBayInfo = { stationName: st.name, bayId, power };
+      state.connectedStationId = st.id;
+      state.connectedBayId = bayId;
+      closeModal();
+      triggerToast(`Bay ${bayId} Reserved (15 Mins)`, `${st.name} locked for your arrival.`, 'emerald');
+      renderApp();
+    }
+
+    function connectBay(stId, bayId) {
+      const st = PH_SOLAR_STATIONS.find((s) => s.id === stId);
+      if (!st) return;
+      state.connectedStationId = st.id;
+      state.connectedBayId = bayId;
+      state.activeTab = 'dashboard';
+      closeModal();
+      triggerToast('Dispenser Selected', `${st.name} • ${bayId}`, 'emerald');
+      renderApp();
+    }
+
+    function clearReservation() {
+      state.reservedBayInfo = null;
+      renderApp();
+    }
+
+    function submitQrPair() {
+      const q = state.qrInputCode.toUpperCase();
+      const matched =
+        PH_SOLAR_STATIONS.find((s) => q.includes(s.id) || q.includes(s.ocppId)) || PH_SOLAR_STATIONS[0];
+      const availBay = matched.bays[0];
+      state.connectedStationId = matched.id;
+      state.connectedBayId = availBay.id;
+      state.activeTab = 'dashboard';
+      closeModal();
+      triggerToast('JMJ Dispenser Linked via QR', `${matched.name} • ${availBay.id} (${availBay.power} kW)`, 'emerald');
+      renderApp();
+    }
+
+    function openReceiptModal(idx) {
+      const tx = state.transactions[idx];
+      if (tx) openModal('receipt', tx);
+    }
+
+    function downloadSingleReceipt(id) {
+      triggerToast('BIR Receipt Downloaded', `${id}.pdf saved.`, 'emerald');
+      closeModal();
+    }
+
+    function exportBirCsv() {
+      if (state.transactions.length === 0) {
+        triggerToast('No Records to Export', 'Complete a top-up or charge session first.', 'amber');
+        return;
+      }
+      triggerToast('BIR VAT Ledger Exported', 'CSV & PDF Official Receipts downloaded.', 'emerald');
+    }
+
+    function submitFaultTicket() {
+      closeModal();
+      triggerToast('JMJ Ticket Dispatched', 'Remote OCPP diagnostic ping sent to dispenser.', 'emerald');
+    }
+
+    function updateStationSearch(val) {
+      state.stationSearch = val;
+      renderApp();
+    }
+    function setStationView(mode) {
+      state.stationViewMode = mode;
+      renderApp();
+    }
+    function setConnectorFilter(conn) {
+      state.connectorFilter = conn;
+      renderApp();
+    }
+    function toggleAutoReload() {
+      state.autoReloadEnabled = !state.autoReloadEnabled;
+      renderApp();
+    }
+    function togglePlugAndCharge() {
+      state.plugAndCharge = !state.plugAndCharge;
+      renderApp();
+    }
+    function toggleSolarPriority() {
+      state.solarPriorityMode = !state.solarPriorityMode;
+      renderApp();
+    }
+    function toggleOffPeak() {
+      state.offPeakScheduleEnabled = !state.offPeakScheduleEnabled;
+      renderApp();
+    }
+    function setOffPeakWindow(val) {
+      state.offPeakWindow = val;
+      renderApp();
+    }
+
+    // ========================================================================
+    // 10. MASTER UI RENDER LOOP
+    // ========================================================================
+    function renderApp() {
+      // Header Vehicle Pill
+      const veh = getActiveVehicle();
+      const headerVehBtn = document.getElementById('header-vehicle-btn');
+      if (headerVehBtn) {
+        if (veh) {
+          headerVehBtn.className = `flex items-center gap-1 text-[11px] mt-0.5 truncate ${mutedClass()} hover:text-cyan-300 transition`;
+          headerVehBtn.innerHTML = `<span class="truncate font-semibold">${escapeHtml(veh.name)} • <span class="text-cyan-400">${escapeHtml(veh.plate)}</span></span>`;
+        } else {
+          headerVehBtn.className = 'flex items-center gap-1 text-[11px] mt-0.5 truncate text-cyan-300 font-bold hover:opacity-80 transition';
+          headerVehBtn.innerHTML = `<i data-lucide="plus" class="w-3 h-3"></i><span>Register Commercial EV</span>`;
+        }
+      }
+
+      // Render Active Tab Viewport
+      const viewport = document.getElementById('main-viewport');
+      if (state.activeTab === 'dashboard') viewport.innerHTML = renderDashboardTab();
+      else if (state.activeTab === 'stations') viewport.innerHTML = renderStationsTab();
+      else if (state.activeTab === 'wallet') viewport.innerHTML = renderWalletTab();
+      else if (state.activeTab === 'fleet') viewport.innerHTML = renderFleetTab();
+      else if (state.activeTab === 'analytics') viewport.innerHTML = renderAnalyticsTab();
+
+      // Render Bottom Navigation Dock
+      const navItems = [
+        { id: 'dashboard', label: 'Charge', icon: 'zap' },
+        { id: 'stations', label: 'Solar Hubs', icon: 'map-pin' },
+        { id: 'wallet', label: 'PH Pay', icon: 'wallet' },
+        { id: 'fleet', label: 'Fleet', icon: 'truck' },
+        { id: 'analytics', label: 'Reports', icon: 'bar-chart-3' },
+      ];
+      document.getElementById('nav-grid').innerHTML = navItems
+        .map((tab) => {
+          const isAct = state.activeTab === tab.id;
+          return `
+          <button
+            onclick="switchTab('${tab.id}')"
+            class="flex flex-col items-center justify-center py-1.5 rounded-2xl transition ${
+              isAct
+                ? 'text-cyan-300 bg-gradient-to-b from-cyan-400/20 to-amber-400/10 border border-cyan-400/35 font-black shadow-[0_0_16px_rgba(34,211,238,0.18)]'
+                : `${mutedClass()} hover:text-cyan-300`
+            }"
+          >
+            <i data-lucide="${tab.icon}" class="w-5 h-5"></i>
+            <span class="text-[10px] mt-1">${tab.label}</span>
+          </button>
+        `;
+        })
+        .join('');
+
+      lucide.createIcons();
+    }
+
+    // Bootstrap Application
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('desktop-logo-slot').innerHTML = JMJ_LOGO_SVG;
+      document.getElementById('header-logo-slot').innerHTML = JMJ_LOGO_SVG;
+      document.getElementById('lockout-logo-slot').innerHTML = JMJ_LOGO_SVG;
+
+      initPreviewSecurity();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
